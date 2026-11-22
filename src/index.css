@@ -1,0 +1,48 @@
+:root {
+  font-family: var(--body);
+  color: #102747;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --navy: #071a3d;
+  --cyan: #19d8e8;
+  --heading: 'Plus Jakarta Sans', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea { font: inherit; }
+
+button,
+a { -webkit-tap-highlight-color: transparent; }
+
+::selection { color: #071a3d; background: #9af4f5; }
+
+:focus-visible {
+  outline: 2px solid #19d8e8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  html { scroll-padding-top: 68px; }
+}
