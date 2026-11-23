@@ -216,7 +216,7 @@ function App() {
               <div className="hero-core">
                 <BrandMark />
                 <strong>HAWILI</strong>
-                <span>CONNECTED BY DESIGN</span>
+                <span>CONNECTED BY A DESIGN</span>
               </div>
               <div className="floating-note floating-note--top">
                 <span className="note-icon note-icon--a">↗</span>
