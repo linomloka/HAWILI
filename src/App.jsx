@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
-import MenuIcon from '@mui/icons-material/Menu'
-import CloseIcon from '@mui/icons-material/Close'
-import { Button, CssBaseline, IconButton, TextField, ThemeProvider, createTheme } from '@mui/material'
+import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded'
+import { Button, CssBaseline, IconButton, Menu as MuiMenu, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material'
 import './App.css'
 
 const pageDefinitions = {
@@ -219,6 +218,47 @@ function MuiTheme({ theme, children }) {
   )
 }
 
+function MobileNavMenu({ onNavigate }) {
+  const [anchorElement, setAnchorElement] = useState(null)
+  const open = Boolean(anchorElement)
+
+  const closeMenu = () => setAnchorElement(null)
+  const chooseOption = () => {
+    closeMenu()
+    onNavigate()
+  }
+
+  return (
+    <>
+      <Button
+        className="mobile-nav-trigger"
+        variant="outlined"
+        onClick={(event) => setAnchorElement(event.currentTarget)}
+        endIcon={<ArrowDropDownRoundedIcon />}
+        aria-controls={open ? 'mobile-navigation-menu' : undefined}
+        aria-haspopup="menu"
+        aria-expanded={open ? 'true' : undefined}
+      >
+        Menu
+      </Button>
+      <MuiMenu
+        id="mobile-navigation-menu"
+        anchorEl={anchorElement}
+        open={open}
+        onClose={closeMenu}
+        slotProps={{ paper: { className: 'mobile-navigation-menu' } }}
+      >
+        <MenuItem component="a" href="/what-we-do" onClick={chooseOption}>What we do</MenuItem>
+        <MenuItem component="a" href="/solutions" onClick={chooseOption}>Solutions</MenuItem>
+        <MenuItem component="a" href="/products" onClick={chooseOption}>Products</MenuItem>
+        <MenuItem component="a" href="/resources" onClick={chooseOption}>Resources</MenuItem>
+        <MenuItem component="a" href="/company/about" onClick={chooseOption}>About</MenuItem>
+        <MenuItem component="a" href="/#contact" onClick={chooseOption}>Let&apos;s talk</MenuItem>
+      </MuiMenu>
+    </>
+  )
+}
+
 function ThemeToggle({ theme, onToggle }) {
   return (
     <IconButton
@@ -271,15 +311,10 @@ function DetailPage({ route }) {
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="/" aria-label="HAWILI home"><BrandLogo /></a>
-          <IconButton
-            className={`mobile-menu-toggle${mobileMenuOpen ? ' is-open' : ''}`}
-            type="button"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
-          >
-            {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
-          </IconButton>
+          <div className="mobile-header-actions">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <MobileNavMenu onNavigate={closeMenus} />
+          </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
             <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
             <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>
@@ -456,15 +491,10 @@ function App() {
           <a className="brand" href="#home" aria-label="HAWILI home" onClick={closeMenus}>
             <BrandLogo />
           </a>
-          <IconButton
-            className={`mobile-menu-toggle${mobileMenuOpen ? ' is-open' : ''}`}
-            type="button"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
-          >
-            {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
-          </IconButton>
+          <div className="mobile-header-actions">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <MobileNavMenu onNavigate={closeMenus} />
+          </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
             <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
             <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>

@@ -65,6 +65,9 @@
   transition: color .2s ease;
 }
 
+.mobile-nav-trigger { display: none; }
+.mobile-header-actions { display: none; }
+
 .theme-toggle {
   display: inline-grid;
   width: 38px;
@@ -844,6 +847,21 @@
 }
 
 @media (max-width: 700px) {
+  .mobile-header-actions { display: flex; align-items: center; gap: 8px; }
+  .mobile-header-actions .theme-toggle { width: 40px; height: 40px; }
+  .mobile-nav-trigger {
+    display: inline-flex;
+    min-width: 92px;
+    height: 40px;
+    border-color: rgba(255, 255, 255, .2);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+  }
+  .mobile-nav-trigger:hover { border-color: #19d8e8; background: rgba(195, 236, 240, 0.08); }
+  .mobile-nav-trigger .MuiButton-endIcon { margin-left: 2px; }
+  .mobile-navigation-menu { min-width: 210px; margin-top: 8px; }
+  .mobile-navigation-menu .MuiMenuItem-root { min-height: 44px; color: #e9eef8; font-size: 13px; }
   .header-inner { width: calc(100% - 40px); height: 68px; }
   .mobile-menu-toggle {
     display: flex;
