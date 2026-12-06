@@ -812,6 +812,7 @@ function App() {
                 linoxmlokadc@gmail.com <ArrowIcon diagonal />
               </a>
             </div>
+            
             <form className="contact-form" onSubmit={sendMessage}>
               <div className="form-row">
                 <TextField
