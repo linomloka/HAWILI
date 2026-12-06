@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
+import MenuIcon from '@mui/icons-material/Menu'
+import CloseIcon from '@mui/icons-material/Close'
+import { Button, CssBaseline, IconButton, TextField, ThemeProvider, createTheme } from '@mui/material'
 import './App.css'
 
 const pageDefinitions = {
@@ -196,9 +199,29 @@ function useTheme() {
   return [theme, () => setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')]
 }
 
+function MuiTheme({ theme, children }) {
+  const muiTheme = createTheme({
+    palette: {
+      mode: theme,
+      primary: { main: '#087e91' },
+      background: {
+        default: theme === 'dark' ? '#091426' : '#ffffff',
+        paper: theme === 'dark' ? '#14243a' : '#ffffff',
+      },
+    },
+  })
+
+  return (
+    <ThemeProvider theme={muiTheme}>
+      <CssBaseline />
+      {children}
+    </ThemeProvider>
+  )
+}
+
 function ThemeToggle({ theme, onToggle }) {
   return (
-    <button
+    <IconButton
       className="theme-toggle"
       type="button"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
@@ -206,7 +229,7 @@ function ThemeToggle({ theme, onToggle }) {
       onClick={onToggle}
     >
       {theme === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
-    </button>
+    </IconButton>
   )
 }
 
@@ -243,17 +266,20 @@ function DetailPage({ route }) {
   }
 
   return (
-    <>
+    <MuiTheme theme={theme}>
+      <>
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="/" aria-label="HAWILI home"><BrandLogo /></a>
-          <button
+          <IconButton
             className={`mobile-menu-toggle${mobileMenuOpen ? ' is-open' : ''}`}
             type="button"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
-          ><span /><span /></button>
+          >
+            {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+          </IconButton>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
             <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
             <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>
@@ -381,7 +407,8 @@ function DetailPage({ route }) {
         <div className="footer-column"><h3>Resources</h3><a href="/resources/insights">Insights</a><a href="/resources/case-studies">Case Studies</a><a href="/resources/documentation">Documentation</a><a href="/resources/guides">Guides</a></div>
         <div className="footer-column"><h3>Products</h3><a href="/products/hawili-business">HAWILI Business</a><a href="/products/hawili-saas">HAWILI SaaS</a></div>
       </div><div className="footer-bottom"><span>© {new Date().getFullYear()} HAWILI. All rights reserved.</span><span>Designed for better business.</span><a href="#">Back to top <ArrowIcon diagonal /></a></div></div></footer>
-    </>
+      </>
+    </MuiTheme>
   )
 }
 
@@ -422,22 +449,22 @@ function App() {
   }
 
   return (
-    <>
+    <MuiTheme theme={theme}>
+      <>
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#home" aria-label="HAWILI home" onClick={closeMenus}>
             <BrandLogo />
           </a>
-          <button
+          <IconButton
             className={`mobile-menu-toggle${mobileMenuOpen ? ' is-open' : ''}`}
             type="button"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
           >
-            <span />
-            <span />
-          </button>
+            {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+          </IconButton>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
             <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
             <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>
@@ -757,22 +784,38 @@ function App() {
             </div>
             <form className="contact-form" onSubmit={sendMessage}>
               <div className="form-row">
-                <label>
-                  <span>Your name</span>
-                  <input name="name" type="text" placeholder="Jane Smith" required />
-                </label>
-                <label>
-                  <span>Email address</span>
-                  <input name="email" type="email" placeholder="jane@company.com" required />
-                </label>
+                <TextField
+                  name="name"
+                  label="Your name"
+                  type="text"
+                  placeholder="Jane Smith"
+                  required
+                  fullWidth
+                  variant="outlined"
+                />
+                <TextField
+                  name="email"
+                  label="Email address"
+                  type="email"
+                  placeholder="jane@company.com"
+                  required
+                  fullWidth
+                  variant="outlined"
+                />
               </div>
-              <label>
-                <span>How can we help?</span>
-                <textarea name="message" rows="3" placeholder="A little about what you have in mind..." required />
-              </label>
-              <button className="button button--primary form-submit" type="submit">
-                Send your message <ArrowIcon />
-              </button>
+              <TextField
+                name="message"
+                label="How can we help?"
+                placeholder="A little about what you have in mind..."
+                required
+                fullWidth
+                multiline
+                minRows={3}
+                variant="outlined"
+              />
+              <Button className="mui-contact-submit form-submit" type="submit" variant="contained" endIcon={<ArrowIcon /> }>
+                Send your message
+              </Button>
               <small className="form-note">Your message opens in your email app so you can send it directly.</small>
             </form>
           </div>
@@ -822,7 +865,8 @@ function App() {
           </div>
         </div>
       </footer>
-    </>
+      </>
+    </MuiTheme>
   )
 }
 

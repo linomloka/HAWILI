@@ -847,6 +847,7 @@
   .header-inner { width: calc(100% - 40px); height: 68px; }
   .mobile-menu-toggle {
     display: flex;
+    color: #fff;
     width: 40px;
     height: 40px;
     flex-direction: column;
@@ -967,6 +968,15 @@
   .detail-related__grid a { min-height: 220px; }
   .detail-cta__inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 28px; padding-block: 55px; }
 }
+
+/* MUI contact controls */
+.mui-contact-submit { min-height: 48px; border-radius: 2px; background: #19d8e8; color: #071a3d; font-weight: 800; }
+.mui-contact-submit:hover { background: #7fe6eb; }
+.contact-form .MuiOutlinedInput-root { color: #fff; background: rgba(255, 255, 255, .06); }
+.contact-form .MuiOutlinedInput-notchedOutline { border-color: rgba(255, 255, 255, .16); }
+.contact-form .MuiInputLabel-root { color: #9fb3c7; }
+.contact-form .MuiInputLabel-root.Mui-focused { color: #19d8e8; }
+.contact-form .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: #19d8e8; }
 
 /* Dark theme */
 html[data-theme='dark'] body { background: #091426; color: #dce7f2; }
