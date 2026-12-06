@@ -1,5 +1,93 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import DarkModeIcon from '@mui/icons-material/DarkMode'
+import LightModeIcon from '@mui/icons-material/LightMode'
 import './App.css'
+
+const pageDefinitions = {
+  '/solutions/software-development': {
+    section: 'Solutions', title: 'Custom software, engineered like a product.',
+    intro: 'Dedicated engineering teams that design, build and maintain the systems your business cannot buy off the shelf.',
+    position: 'Some of the most important work inside a business has no packaged product behind it - pricing logic, logistics rules, approvals, and field operations. We build the platforms that carry them: stable architecture, owned source code, documented interfaces, and software you can extend rather than inspect as a dependency.',
+  },
+  '/solutions/business-systems': {
+    section: 'Solutions', title: 'One system for how the business actually works.',
+    intro: 'Finance, inventory, procurement, sales and reporting implemented as one coherent operational system.',
+    position: 'Disconnected tools create disconnected decisions. We connect the records, workflows and responsibilities that run a business, replacing fragmented processes with a system that reflects the operation and gives teams a reliable source of truth.',
+  },
+  '/solutions/saas': {
+    section: 'Solutions', title: 'Software products built to run, scale and earn trust.',
+    intro: 'We design, build and operate multi-tenant products with billing, tenancy, reliability and support designed in from the start.',
+    position: 'A SaaS product is more than its interface. It needs resilient architecture, secure access, clear commercial models and an operational path from the first customer to the next hundred. We bring product and platform engineering together.',
+  },
+  '/what-we-do': {
+    section: 'What we do', title: 'Five capabilities. One operating foundation.',
+    intro: 'We work across the full stack of a modern business: application software, systems of record and connected operations.',
+    position: 'Our work begins with how the organisation operates today. We then assemble the right capability around that reality, keeping architecture, delivery and long-term stewardship connected from first conversation onward.',
+  },
+  '/solutions': {
+    section: 'Solutions', title: 'Solutions built for real business change.',
+    intro: 'From custom software to connected business systems, we bring the right capabilities together to solve the challenge in front of you.',
+    position: 'Every organisation has a different starting point. Our solutions combine engineering, systems thinking and delivery discipline to modernise operations, launch products and create technology that fits how your business actually works.',
+  },
+  '/products': {
+    section: 'Products', title: 'Useful technology made to fit the operation.',
+    intro: 'A growing suite of platforms for finance, operations and everyday business workflows.',
+    position: 'HAWILI products provide considered starting points rather than rigid templates. They share a deliberate engineering foundation and can be configured or extended as the organisation changes.',
+  },
+  '/products/hawili-business': {
+    section: 'Products', title: 'HAWILI Business, built around how you operate.',
+    intro: 'A practical business platform that brings finance, operations, sales and teams into one clear workspace.',
+    position: 'HAWILI Business gives organisations a dependable foundation for everyday work. It connects core processes, reduces manual handoffs, and gives leaders visibility across the operation while staying flexible enough to adapt as the business grows.',
+  },
+  '/products/hawili-saas': {
+    section: 'Products', title: 'HAWILI SaaS, a reliable product platform.',
+    intro: 'A considered foundation for launching, operating and growing multi-tenant software products.',
+    position: 'HAWILI SaaS helps product teams bring subscriptions, customer workspaces, permissions and operational tooling together in a dependable product platform designed for sustainable growth.',
+  },
+  '/resources': {
+    section: 'Resources', title: 'Resources for teams building what\'s next.',
+    intro: 'Insights, case studies, documentation and practical guides to help you plan and deliver better technology.',
+    position: 'We share what we learn from building real systems. Explore perspectives, proven delivery stories and practical guidance designed to help leaders and teams make confident technology decisions.',
+  },
+  '/resources/insights': {
+    section: 'Resources', title: 'Ideas for what is possible next.',
+    intro: 'Perspectives on business systems, software architecture, automation and the practical side of transformation.',
+    position: 'Good decisions need clear context. These are working ideas from the HAWILI team, grounded in delivery experience and written for leaders responsible for making technology useful.',
+  },
+  '/resources/case-studies': {
+    section: 'Resources', title: 'Proof from real operating environments.',
+    intro: 'Stories from teams that reshaped how they work with clearer systems, stronger software and practical delivery.',
+    position: 'Case studies should show more than outcomes. We document the operating challenge, the decisions behind the solution, and the measurable change that followed so leaders can assess what is possible in their own context.',
+  },
+  '/resources/documentation': {
+    section: 'Resources', title: 'Clear guidance for building with confidence.',
+    intro: 'Technical references, implementation notes and platform guidance for teams working with HAWILI systems.',
+    position: 'Good documentation reduces friction long after launch. We make architecture, interfaces and workflows understandable so your teams can operate, extend and maintain systems with confidence.',
+  },
+  '/resources/guides': {
+    section: 'Resources', title: 'Practical guides for modern operations.',
+    intro: 'Step-by-step playbooks for planning, building and improving business technology.',
+    position: 'Guides turn complex initiatives into manageable decisions. We share practical frameworks for discovery, system design and software delivery grounded in real experience.',
+  },
+  '/company/about': {
+    section: 'Company', title: 'Better business starts with better thinking.',
+    intro: 'We are a team of builders, problem-solvers and curious minds working across Africa and around the world.',
+    position: 'HAWILI exists to close the gap between how a business needs to operate and how its software allows it to operate. We listen first, work closely with users and stay accountable beyond launch.',
+  },
+}
+
+const detailCoverage = [
+  ['Discovery and scoping', 'Operating-model analysis, agreed scope, and a delivery plan you can hold us to.'],
+  ['Platform engineering', 'Web and mobile applications, service APIs and internal tools on a stable foundation.'],
+  ['Systems integration', 'Connecting finance, commerce, logistics and identity systems through documented interfaces.'],
+  ['Long-term stewardship', 'Maintenance, performance work and incremental modernisation after launch.'],
+]
+
+const detailSteps = [
+  ['Understand the operation', 'We map how the business runs today: decisions, handoffs and the data behind them.'],
+  ['Architect before building', 'We agree system boundaries, the data model and the interfaces in writing.'],
+  ['Deliver in increments', 'Working software in review on a fixed cadence, with progress you can measure.'],
+]
 
 const serviceCards = [
   {
@@ -92,30 +180,232 @@ function BrandLogo() {
   return <img className="brand-logo" src="/hawili-logo.svg" alt="HAWILI" />
 }
 
-function Dropdown({ label, open, onToggle, children }) {
+function useTheme() {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem('hawili-theme')
+    if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    window.localStorage.setItem('hawili-theme', theme)
+  }, [theme])
+
+  return [theme, () => setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')]
+}
+
+function ThemeToggle({ theme, onToggle }) {
+  return (
+    <button
+      className="theme-toggle"
+      type="button"
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      onClick={onToggle}
+    >
+      {theme === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
+    </button>
+  )
+}
+
+function Dropdown({ label, href, open, onToggle, onNavigate, children, variant = 'resources' }) {
   return (
     <div className={`nav-dropdown${open ? ' is-open' : ''}`}>
-      <button
-        className="nav-link nav-dropdown__trigger"
-        type="button"
-        aria-expanded={open}
-        onClick={onToggle}
-      >
-        {label}
-        <span className="chevron" aria-hidden="true" />
-      </button>
-      <div className="nav-dropdown__menu">{children}</div>
+      <div className="nav-dropdown__trigger-wrap">
+        <a className="nav-link nav-dropdown__link" href={href} onClick={onNavigate}>
+          {label}
+        </a>
+        <button
+          className="nav-link nav-dropdown__trigger"
+          type="button"
+          aria-expanded={open}
+          aria-label={`${label} menu`}
+          onClick={onToggle}
+        >
+          <span className="chevron" aria-hidden="true" />
+        </button>
+      </div>
+      <div className={`nav-dropdown__menu nav-dropdown__menu--${variant}`}>{children}</div>
     </div>
+  )
+}
+
+function DetailPage({ route }) {
+  const [activeMenu, setActiveMenu] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [theme, toggleTheme] = useTheme()
+  const page = pageDefinitions[route] || pageDefinitions['/what-we-do']
+  const closeMenus = () => {
+    setActiveMenu('')
+    setMobileMenuOpen(false)
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="/" aria-label="HAWILI home"><BrandLogo /></a>
+          <button
+            className={`mobile-menu-toggle${mobileMenuOpen ? ' is-open' : ''}`}
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+          ><span /><span /></button>
+                    <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
+            <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
+            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>
+              <a className="resource-menu-item" href="/solutions/software-development" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">◇</span>
+                <span className="resource-menu-item__content"><strong>Software development</strong><small>Custom platforms built for your workflows</small></span>
+              </a>
+              <a className="resource-menu-item" href="/solutions/business-systems" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">▦</span>
+                <span className="resource-menu-item__content"><strong>Business systems</strong><small>Connected operations and data</small></span>
+              </a>
+              <a className="resource-menu-item" href="/solutions/saas" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">▣</span>
+                <span className="resource-menu-item__content"><strong>SaaS</strong><small>Scalable products ready to grow</small></span>
+              </a>
+            </Dropdown>
+            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={closeMenus}>
+              <a className="resource-menu-item" href="/products/hawili-business" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">H</span>
+                <span className="resource-menu-item__content"><strong>HAWILI Business</strong><small>Core tools for everyday operations</small></span>
+              </a>
+              <a className="resource-menu-item" href="/products/hawili-saas" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">S</span>
+                <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
+              </a>
+            </Dropdown>
+            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={closeMenus}>
+              <a className="resource-menu-item" href="/resources/insights" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">✦</span>
+                <span className="resource-menu-item__content"><strong>Insights</strong><small>Ideas, trends and perspectives</small></span>
+              </a>
+              <a className="resource-menu-item" href="/resources/case-studies" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">◈</span>
+                <span className="resource-menu-item__content"><strong>Case Studies</strong><small>Real outcomes from real teams</small></span>
+              </a>
+              <a className="resource-menu-item" href="/resources/documentation" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">▤</span>
+                <span className="resource-menu-item__content"><strong>Documentation</strong><small>Technical guides and references</small></span>
+              </a>
+              <a className="resource-menu-item" href="/resources/guides" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">↗</span>
+                <span className="resource-menu-item__content"><strong>Guides</strong><small>Practical playbooks for delivery</small></span>
+              </a>
+            </Dropdown>
+            <a className="nav-link" href="/company/about" onClick={closeMenus}>About</a>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <a className="header-contact" href="/#contact" onClick={closeMenus}>Let&apos;s talk <ArrowIcon diagonal /></a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="detail-hero">
+          <div className="detail-hero__grid" aria-hidden="true" />
+          <div className="page-shell detail-hero__inner">
+            <div>
+              <div className="eyebrow eyebrow--light"><span className="eyebrow-line" /> {page.section}</div>
+              <h1>{page.title}</h1>
+              <p>{page.intro}</p>
+            </div>
+            <a className="detail-hero__mark" href="/" aria-label="HAWILI home"><BrandMark /></a>
+          </div>
+        </section>
+
+        <section className="detail-position">
+          <div className="page-shell detail-position__inner">
+            <p>The position</p>
+            <div><p>{page.position}</p></div>
+          </div>
+        </section>
+
+        <section className="detail-coverage">
+          <div className="page-shell">
+            <div className="detail-section-heading">
+              <h2>What this covers</h2>
+              <p>The specific work we take responsibility for.</p>
+            </div>
+            <div className="detail-coverage__grid">
+              {detailCoverage.map(([title, text], index) => (
+                <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="detail-process">
+          <div className="page-shell detail-process__layout">
+            <div className="detail-process__intro">
+              <h2>How the work runs</h2>
+              <p>One source of truth for your operating data.</p>
+              <p>Interfaces your own team can extend with confidence.</p>
+              <p>Delivery you can plan around, quarter by quarter.</p>
+            </div>
+            <div className="detail-process__steps">
+              {detailSteps.map(([title, text], index) => (
+                <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="detail-related">
+          <div className="page-shell">
+            <h2>Often engaged alongside</h2>
+            <div className="detail-related__grid">
+              <a href="/solutions/business-systems"><span>01</span><h3>Business systems</h3><p>Finance, inventory, procurement, sales and reporting implemented as one coherent system.</p><ArrowIcon diagonal /></a>
+              <a href="/solutions/saas"><span>02</span><h3>SaaS</h3><p>Multi-tenant products with billing, tenancy, reliability and support treated as first-class concerns.</p><ArrowIcon diagonal /></a>
+              <a href="/solutions/software-development"><span>03</span><h3>Software development</h3><p>Purpose-built platforms that turn complex workflows into clear, dependable experiences.</p><ArrowIcon diagonal /></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="detail-cta">
+          <div className="page-shell detail-cta__inner">
+            <div><h2>Discuss {page.section === 'Solutions' ? 'this capability' : 'the work'} with us.</h2><p>Bring the specifics of your operation. We will tell you what is realistic, in what order, and what it depends on.</p></div>
+            <div className="detail-cta__actions"><a className="button button--primary" href="/#contact">Get started <ArrowIcon /></a><a className="text-link text-link--light" href="mailto:linoxmlokadc@gmail.com">Talk to us <ArrowIcon diagonal /></a></div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer"><div className="page-shell"><div className="footer-main">
+        <div className="footer-brand"><a className="brand brand--footer" href="/"><BrandLogo /></a><p>HAWILI is a technology company. We change how businesses operate.</p><a className="footer-email" href="mailto:linoxmlokadc@gmail.com">linoxmlokadc@gmail.com</a></div>
+        <div className="footer-column"><h3>Solutions</h3><a href="/solutions/software-development">Software development</a><a href="/solutions/business-systems">Business systems</a><a href="/solutions/saas">SaaS</a></div>
+        <div className="footer-column"><h3>Company</h3><a href="/what-we-do">What we do</a><a href="/company/about">About</a></div>
+        <div className="footer-column"><h3>Resources</h3><a href="/resources/insights">Insights</a><a href="/resources/case-studies">Case Studies</a><a href="/resources/documentation">Documentation</a><a href="/resources/guides">Guides</a></div>
+        <div className="footer-column"><h3>Products</h3><a href="/products/hawili-business">HAWILI Business</a><a href="/products/hawili-saas">HAWILI SaaS</a></div>
+      </div><div className="footer-bottom"><span>© {new Date().getFullYear()} HAWILI. All rights reserved.</span><span>Designed for better business.</span><a href="#">Back to top <ArrowIcon diagonal /></a></div></div></footer>
+    </>
   )
 }
 
 function App() {
   const [activeMenu, setActiveMenu] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [theme, toggleTheme] = useTheme()
 
   const closeMenus = () => {
     setActiveMenu('')
     setMobileMenuOpen(false)
+  }
+
+  const [route, setRoute] = useState(window.location.pathname)
+
+  useEffect(() => {
+    const handlePopState = () => setRoute(window.location.pathname)
+    window.addEventListener('popstate', handlePopState)
+    window.scrollTo(0, 0)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [route])
+
+  if (route !== '/' && route !== '') {
+    return <DetailPage route={route} />
   }
 
   const sendMessage = (event) => {
@@ -148,30 +438,53 @@ function App() {
             <span />
             <span />
           </button>
-          <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-            <a className="nav-link" href="#what-we-do" onClick={closeMenus}>What we do</a>
-            <Dropdown
-              label="Solutions"
-              open={activeMenu === 'solutions'}
-              onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')}
-            >
-              <a href="#solutions" onClick={closeMenus}>Software engineering</a>
-              <a href="#solutions" onClick={closeMenus}>Business systems</a>
-              <a href="#solutions" onClick={closeMenus}>Digital transformation</a>
+                    <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
+            <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
+            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>
+              <a className="resource-menu-item" href="/solutions/software-development" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">◇</span>
+                <span className="resource-menu-item__content"><strong>Software development</strong><small>Custom platforms built for your workflows</small></span>
+              </a>
+              <a className="resource-menu-item" href="/solutions/business-systems" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">▦</span>
+                <span className="resource-menu-item__content"><strong>Business systems</strong><small>Connected operations and data</small></span>
+              </a>
+              <a className="resource-menu-item" href="/solutions/saas" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">▣</span>
+                <span className="resource-menu-item__content"><strong>SaaS</strong><small>Scalable products ready to grow</small></span>
+              </a>
             </Dropdown>
-            <Dropdown
-              label="Products"
-              open={activeMenu === 'products'}
-              onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')}
-            >
-              <a href="#products" onClick={closeMenus}>HAWILI Core</a>
-              <a href="#products" onClick={closeMenus}>HAWILI Operations</a>
+            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={closeMenus}>
+              <a className="resource-menu-item" href="/products/hawili-business" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">H</span>
+                <span className="resource-menu-item__content"><strong>HAWILI Business</strong><small>Core tools for everyday operations</small></span>
+              </a>
+              <a className="resource-menu-item" href="/products/hawili-saas" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">S</span>
+                <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
+              </a>
             </Dropdown>
-            <a className="nav-link" href="#insights" onClick={closeMenus}>Insights</a>
-            <a className="nav-link" href="#about" onClick={closeMenus}>About</a>
-            <a className="header-contact" href="#contact" onClick={closeMenus}>
-              Let&apos;s talk <ArrowIcon diagonal />
-            </a>
+            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={closeMenus}>
+              <a className="resource-menu-item" href="/resources/insights" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">✦</span>
+                <span className="resource-menu-item__content"><strong>Insights</strong><small>Ideas, trends and perspectives</small></span>
+              </a>
+              <a className="resource-menu-item" href="/resources/case-studies" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">◈</span>
+                <span className="resource-menu-item__content"><strong>Case Studies</strong><small>Real outcomes from real teams</small></span>
+              </a>
+              <a className="resource-menu-item" href="/resources/documentation" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">▤</span>
+                <span className="resource-menu-item__content"><strong>Documentation</strong><small>Technical guides and references</small></span>
+              </a>
+              <a className="resource-menu-item" href="/resources/guides" onClick={closeMenus}>
+                <span className="resource-menu-item__icon">↗</span>
+                <span className="resource-menu-item__content"><strong>Guides</strong><small>Practical playbooks for delivery</small></span>
+              </a>
+            </Dropdown>
+            <a className="nav-link" href="/company/about" onClick={closeMenus}>About</a>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <a className="header-contact" href="#contact" onClick={closeMenus}>Let&apos;s talk <ArrowIcon diagonal /></a>
           </nav>
         </div>
       </header>
@@ -269,7 +582,7 @@ function App() {
                   </div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
-                  <a href="#contact" aria-label={`Learn about ${service.title}`}>
+                  <a href={service.number === '01' ? '/solutions/software-development' : service.number === '02' ? '/solutions/business-systems' : '/what-we-do'} aria-label={`Learn about ${service.title}`}>
                     <ArrowIcon diagonal />
                   </a>
                 </article>
@@ -294,7 +607,7 @@ function App() {
             </div>
             <div className="solutions-list">
               {solutionCards.map((solution) => (
-                <a className="solution-row" href="#contact" key={solution.label}>
+                <a className="solution-row" href={solution.label.startsWith('01') ? '/solutions/software-development' : solution.label.startsWith('02') ? '/solutions/business-systems' : '/what-we-do'} key={solution.label}>
                   <span className="solution-label">{solution.label}</span>
                   <span className="solution-content">
                     <strong>{solution.title}</strong>
@@ -365,6 +678,21 @@ function App() {
                       <i /><i /><i /><i /><i />
                     </div>
                   </div>
+                </div>
+              </article>
+              <article className="product-card product-card--saas">
+                <div className="product-card__top">
+                  <span className="product-tag">SOFTWARE PLATFORM</span>
+                  <span className="product-symbol product-symbol--saas">S</span>
+                </div>
+                <div className="product-card__content">
+                  <span className="product-name">HAWILI <b>SaaS</b></span>
+                  <h3>Grow digital products<br />with confidence.</h3>
+                  <p>A dependable foundation for subscriptions, customer workspaces, access and product operations.</p>
+                  <a className="product-link" href="/products/hawili-saas">Explore HAWILI SaaS <ArrowIcon /></a>
+                </div>
+                <div className="saas-preview" aria-hidden="true">
+                  <span>01</span><span>02</span><span>03</span>
                 </div>
               </article>
             </div>
@@ -463,22 +791,28 @@ function App() {
             </div>
             <div className="footer-column">
               <h3>Explore</h3>
-              <a href="#what-we-do">What we do</a>
-              <a href="#solutions">Solutions</a>
-              <a href="#products">Products</a>
-              <a href="#insights">Insights</a>
+              <a href="/what-we-do">What we do</a>
+              <a href="/solutions/software-development">Solutions</a>
+              <a href="/products">Products</a>
+              <a href="/company/about">About</a>
+            </div>
+            <div className="footer-column">
+              <h3>Resources</h3>
+              <a href="/resources/insights">Insights</a>
+              <a href="/resources/case-studies">Case Studies</a>
+              <a href="/resources/documentation">Documentation</a>
+              <a href="/resources/guides">Guides</a>
             </div>
             <div className="footer-column">
               <h3>Solutions</h3>
-              <a href="#solutions">Software engineering</a>
-              <a href="#solutions">Business systems</a>
-              <a href="#solutions">Digital transformation</a>
+              <a href="/solutions/software-development">Software development</a>
+              <a href="/solutions/business-systems">Business systems</a>
+              <a href="/solutions/saas">SaaS</a>
             </div>
             <div className="footer-column">
               <h3>Products</h3>
-              <a href="#products">HAWILI Core</a>
-              <a href="#products">HAWILI Operations</a>
-              <a href="#about">About HAWILI</a>
+              <a href="/products/hawili-business">HAWILI Business</a>
+              <a href="/products/hawili-saas">HAWILI SaaS</a>
             </div>
           </div>
           <div className="footer-bottom">
