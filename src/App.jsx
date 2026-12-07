@@ -223,9 +223,9 @@ function MobileNavMenu({ onNavigate }) {
   const open = Boolean(anchorElement)
 
   const closeMenu = () => setAnchorElement(null)
-  const chooseOption = () => {
+  const chooseOption = (event, path) => {
     closeMenu()
-    onNavigate()
+    onNavigate(event, path)
   }
 
   return (
@@ -248,12 +248,12 @@ function MobileNavMenu({ onNavigate }) {
         onClose={closeMenu}
         slotProps={{ paper: { className: 'mobile-navigation-menu' } }}
       >
-        <MenuItem component="a" href="/what-we-do" onClick={chooseOption}>What we do</MenuItem>
-        <MenuItem component="a" href="/solutions" onClick={chooseOption}>Solutions</MenuItem>
-        <MenuItem component="a" href="/products" onClick={chooseOption}>Products</MenuItem>
-        <MenuItem component="a" href="/resources" onClick={chooseOption}>Resources</MenuItem>
-        <MenuItem component="a" href="/company/about" onClick={chooseOption}>About</MenuItem>
-        <MenuItem component="a" href="/#contact" onClick={chooseOption}>Let&apos;s talk</MenuItem>
+        <MenuItem component="a" href="/what-we-do" onClick={(event) => chooseOption(event, '/what-we-do')}>What we do</MenuItem>
+        <MenuItem component="a" href="/solutions" onClick={(event) => chooseOption(event, '/solutions')}>Solutions</MenuItem>
+        <MenuItem component="a" href="/products" onClick={(event) => chooseOption(event, '/products')}>Products</MenuItem>
+        <MenuItem component="a" href="/resources" onClick={(event) => chooseOption(event, '/resources')}>Resources</MenuItem>
+        <MenuItem component="a" href="/company/about" onClick={(event) => chooseOption(event, '/company/about')}>About</MenuItem>
+        <MenuItem component="a" href="/#contact" onClick={(event) => chooseOption(event, '/#contact')}>Let&apos;s talk</MenuItem>
       </MuiMenu>
     </>
   )
@@ -295,7 +295,7 @@ function Dropdown({ label, href, open, onToggle, onNavigate, children, variant =
   )
 }
 
-function DetailPage({ route }) {
+function DetailPage({ route, onNavigate }) {
   const [activeMenu, setActiveMenu] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [theme, toggleTheme] = useTheme()
@@ -304,64 +304,70 @@ function DetailPage({ route }) {
     setActiveMenu('')
     setMobileMenuOpen(false)
   }
+  const handleNavigation = (event, path) => {
+    closeMenus()
+    onNavigate(event, path)
+  }
 
   return (
     <MuiTheme theme={theme}>
       <>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="/" aria-label="HAWILI home"><BrandLogo /></a>
+          <a className="brand" href="/" aria-label="HAWILI home" onClick={(event) => handleNavigation(event, '/')}>
+            <BrandLogo />
+          </a>
           <div className="mobile-header-actions">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <MobileNavMenu onNavigate={closeMenus} />
+            <MobileNavMenu onNavigate={handleNavigation} />
           </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-            <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
-            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>
-              <a className="resource-menu-item" href="/solutions/software-development" onClick={closeMenus}>
+            <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigation(event, '/what-we-do')}>What we do</a>
+            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={(event) => handleNavigation(event, '/solutions')}>
+              <a className="resource-menu-item" href="/solutions/software-development" onClick={(event) => handleNavigation(event, '/solutions/software-development')}>
                 <span className="resource-menu-item__icon">◇</span>
                 <span className="resource-menu-item__content"><strong>Software development</strong><small>Custom platforms built for your workflows</small></span>
               </a>
-              <a className="resource-menu-item" href="/solutions/business-systems" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/solutions/business-systems" onClick={(event) => handleNavigation(event, '/solutions/business-systems')}>
                 <span className="resource-menu-item__icon">▦</span>
                 <span className="resource-menu-item__content"><strong>Business systems</strong><small>Connected operations and data</small></span>
               </a>
-              <a className="resource-menu-item" href="/solutions/saas" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/solutions/saas" onClick={(event) => handleNavigation(event, '/solutions/saas')}>
                 <span className="resource-menu-item__icon">▣</span>
                 <span className="resource-menu-item__content"><strong>SaaS</strong><small>Scalable products ready to grow</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={closeMenus}>
-              <a className="resource-menu-item" href="/products/hawili-business" onClick={closeMenus}>
+            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={(event) => handleNavigation(event, '/products')}>
+              <a className="resource-menu-item" href="/products/hawili-business" onClick={(event) => handleNavigation(event, '/products/hawili-business')}>
                 <span className="resource-menu-item__icon">H</span>
                 <span className="resource-menu-item__content"><strong>HAWILI Business</strong><small>Core tools for everyday operations</small></span>
               </a>
-              <a className="resource-menu-item" href="/products/hawili-saas" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/products/hawili-saas" onClick={(event) => handleNavigation(event, '/products/hawili-saas')}>
                 <span className="resource-menu-item__icon">S</span>
                 <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={closeMenus}>
-              <a className="resource-menu-item" href="/resources/insights" onClick={closeMenus}>
+            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={(event) => handleNavigation(event, '/resources')}>
+              <a className="resource-menu-item" href="/resources/insights" onClick={(event) => handleNavigation(event, '/resources/insights')}>
                 <span className="resource-menu-item__icon">✦</span>
                 <span className="resource-menu-item__content"><strong>Insights</strong><small>Ideas, trends and perspectives</small></span>
               </a>
-              <a className="resource-menu-item" href="/resources/case-studies" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/resources/case-studies" onClick={(event) => handleNavigation(event, '/resources/case-studies')}>
                 <span className="resource-menu-item__icon">◈</span>
                 <span className="resource-menu-item__content"><strong>Case Studies</strong><small>Real outcomes from real teams</small></span>
               </a>
-              <a className="resource-menu-item" href="/resources/documentation" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/resources/documentation" onClick={(event) => handleNavigation(event, '/resources/documentation')}>
                 <span className="resource-menu-item__icon">▤</span>
                 <span className="resource-menu-item__content"><strong>Documentation</strong><small>Technical guides and references</small></span>
               </a>
-              <a className="resource-menu-item" href="/resources/guides" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/resources/guides" onClick={(event) => handleNavigation(event, '/resources/guides')}>
                 <span className="resource-menu-item__icon">↗</span>
                 <span className="resource-menu-item__content"><strong>Guides</strong><small>Practical playbooks for delivery</small></span>
               </a>
             </Dropdown>
-            <a className="nav-link" href="/company/about" onClick={closeMenus}>About</a>
+            <a className="nav-link" href="/company/about" onClick={(event) => handleNavigation(event, '/company/about')}>About</a>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <a className="header-contact" href="/#contact" onClick={closeMenus}>Let&apos;s talk <ArrowIcon diagonal /></a>
+            <a className="header-contact" href="/#contact" onClick={(event) => handleNavigation(event, '/#contact')}>Let&apos;s talk <ArrowIcon diagonal /></a>
           </nav>
         </div>
       </header>
@@ -458,16 +464,35 @@ function App() {
   }
 
   const [route, setRoute] = useState(window.location.pathname)
+  const [hash, setHash] = useState(window.location.hash)
+  const handleNavigate = (event, path) => {
+    event.preventDefault()
+    const destination = new URL(path, window.location.origin)
+    window.history.pushState({}, '', `${destination.pathname}${destination.search}${destination.hash}`)
+    setRoute(destination.pathname)
+    setHash(destination.hash)
+    closeMenus()
+  }
 
   useEffect(() => {
-    const handlePopState = () => setRoute(window.location.pathname)
+    const handlePopState = () => {
+      setRoute(window.location.pathname)
+      setHash(window.location.hash)
+    }
     window.addEventListener('popstate', handlePopState)
-    window.scrollTo(0, 0)
     return () => window.removeEventListener('popstate', handlePopState)
-  }, [route])
+  }, [])
+
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [route, hash])
 
   if (route !== '/' && route !== '') {
-    return <DetailPage route={route} />
+    return <DetailPage route={route} onNavigate={handleNavigate} />
   }
 
   const sendMessage = (event) => {
@@ -488,60 +513,60 @@ function App() {
       <>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#home" aria-label="HAWILI home" onClick={closeMenus}>
+          <a className="brand" href="#home" aria-label="HAWILI home" onClick={(event) => handleNavigate(event, '/#home')}>
             <BrandLogo />
           </a>
           <div className="mobile-header-actions">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <MobileNavMenu onNavigate={closeMenus} />
+            <MobileNavMenu onNavigate={handleNavigate} />
           </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-            <a className="nav-link" href="/what-we-do" onClick={closeMenus}>What we do</a>
-            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={closeMenus}>
-              <a className="resource-menu-item" href="/solutions/software-development" onClick={closeMenus}>
+            <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigate(event, '/what-we-do')}>What we do</a>
+            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={(event) => handleNavigate(event, '/solutions')}>
+              <a className="resource-menu-item" href="/solutions/software-development" onClick={(event) => handleNavigate(event, '/solutions/software-development')}>
                 <span className="resource-menu-item__icon">◇</span>
                 <span className="resource-menu-item__content"><strong>Software development</strong><small>Custom platforms built for your workflows</small></span>
               </a>
-              <a className="resource-menu-item" href="/solutions/business-systems" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/solutions/business-systems" onClick={(event) => handleNavigate(event, '/solutions/business-systems')}>
                 <span className="resource-menu-item__icon">▦</span>
                 <span className="resource-menu-item__content"><strong>Business systems</strong><small>Connected operations and data</small></span>
               </a>
-              <a className="resource-menu-item" href="/solutions/saas" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/solutions/saas" onClick={(event) => handleNavigate(event, '/solutions/saas')}>
                 <span className="resource-menu-item__icon">▣</span>
                 <span className="resource-menu-item__content"><strong>SaaS</strong><small>Scalable products ready to grow</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={closeMenus}>
-              <a className="resource-menu-item" href="/products/hawili-business" onClick={closeMenus}>
+            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={(event) => handleNavigate(event, '/products')}>
+              <a className="resource-menu-item" href="/products/hawili-business" onClick={(event) => handleNavigate(event, '/products/hawili-business')}>
                 <span className="resource-menu-item__icon">H</span>
                 <span className="resource-menu-item__content"><strong>HAWILI Business</strong><small>Core tools for everyday operations</small></span>
               </a>
-              <a className="resource-menu-item" href="/products/hawili-saas" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/products/hawili-saas" onClick={(event) => handleNavigate(event, '/products/hawili-saas')}>
                 <span className="resource-menu-item__icon">S</span>
                 <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={closeMenus}>
-              <a className="resource-menu-item" href="/resources/insights" onClick={closeMenus}>
+            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={(event) => handleNavigate(event, '/resources')}>
+              <a className="resource-menu-item" href="/resources/insights" onClick={(event) => handleNavigate(event, '/resources/insights')}>
                 <span className="resource-menu-item__icon">✦</span>
                 <span className="resource-menu-item__content"><strong>Insights</strong><small>Ideas, trends and perspectives</small></span>
               </a>
-              <a className="resource-menu-item" href="/resources/case-studies" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/resources/case-studies" onClick={(event) => handleNavigate(event, '/resources/case-studies')}>
                 <span className="resource-menu-item__icon">◈</span>
                 <span className="resource-menu-item__content"><strong>Case Studies</strong><small>Real outcomes from real teams</small></span>
               </a>
-              <a className="resource-menu-item" href="/resources/documentation" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/resources/documentation" onClick={(event) => handleNavigate(event, '/resources/documentation')}>
                 <span className="resource-menu-item__icon">▤</span>
                 <span className="resource-menu-item__content"><strong>Documentation</strong><small>Technical guides and references</small></span>
               </a>
-              <a className="resource-menu-item" href="/resources/guides" onClick={closeMenus}>
+              <a className="resource-menu-item" href="/resources/guides" onClick={(event) => handleNavigate(event, '/resources/guides')}>
                 <span className="resource-menu-item__icon">↗</span>
                 <span className="resource-menu-item__content"><strong>Guides</strong><small>Practical playbooks for delivery</small></span>
               </a>
             </Dropdown>
-            <a className="nav-link" href="/company/about" onClick={closeMenus}>About</a>
+            <a className="nav-link" href="/company/about" onClick={(event) => handleNavigate(event, '/company/about')}>About</a>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <a className="header-contact" href="#contact" onClick={closeMenus}>Let&apos;s talk <ArrowIcon diagonal /></a>
+            <a className="header-contact" href="#contact" onClick={(event) => handleNavigate(event, '/#contact')}>Let&apos;s talk <ArrowIcon diagonal /></a>
           </nav>
         </div>
       </header>
