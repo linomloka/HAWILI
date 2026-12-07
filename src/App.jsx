@@ -498,10 +498,11 @@ function App() {
   const sendMessage = (event) => {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
-    const subject = `Website enquiry from ${formData.get('name')}`
+    const subject = `Website enquiry: ${formData.get('topic')} - ${formData.get('name')}`
     const body = [
       `Name: ${formData.get('name')}`,
       `Email: ${formData.get('email')}`,
+      `Area of interest: ${formData.get('topic')}`,
       '',
       formData.get('message'),
     ].join('\n')
@@ -832,19 +833,25 @@ function App() {
             <div className="contact-copy">
               <div className="eyebrow eyebrow--light"><span className="eyebrow-line" /> YOUR NEXT MOVE</div>
               <h2>Let&apos;s make<br /><span>something better.</span></h2>
-              <p>Tell us what you&apos;re working through. We&apos;ll bring a fresh perspective and a clear next step.</p>
+              <p>Tell us what you&apos;re trying to improve. We&apos;ll bring a fresh perspective and help you find a clear next step.</p>
+              <div className="contact-email-label">Prefer email?</div>
               <a className="contact-email" href="mailto:linoxmlokadc@gmail.com">
                 linoxmlokadc@gmail.com <ArrowIcon diagonal />
               </a>
             </div>
             
-            <form className="contact-form" onSubmit={sendMessage}>
+            <form className="contact-form" aria-label="Contact HAWILI" onSubmit={sendMessage}>
+              <div className="contact-form-heading">
+                <h3>Start with a few details</h3>
+                <p>A short note is enough to get the conversation started.</p>
+              </div>
               <div className="form-row">
                 <TextField
                   name="name"
                   label="Your name"
                   type="text"
                   placeholder="Jane Smith"
+                  autoComplete="name"
                   required
                   fullWidth
                   variant="outlined"
@@ -854,25 +861,41 @@ function App() {
                   label="Email address"
                   type="email"
                   placeholder="jane@company.com"
+                  autoComplete="email"
                   required
                   fullWidth
                   variant="outlined"
                 />
               </div>
               <TextField
+                name="topic"
+                label="What do you need help with?"
+                select
+                required
+                fullWidth
+                variant="outlined"
+                defaultValue=""
+              >
+                <MenuItem value="" disabled>Choose an area</MenuItem>
+                <MenuItem value="Custom software">Custom software</MenuItem>
+                <MenuItem value="Business systems">Business systems</MenuItem>
+                <MenuItem value="SaaS or digital products">SaaS or digital products</MenuItem>
+                <MenuItem value="Something else">Something else</MenuItem>
+              </TextField>
+              <TextField
                 name="message"
                 label="How can we help?"
-                placeholder="A little about what you have in mind..."
+                placeholder="What are you trying to improve?"
                 required
                 fullWidth
                 multiline
-                minRows={3}
+                minRows={4}
                 variant="outlined"
               />
               <Button className="mui-contact-submit form-submit" type="submit" variant="contained" endIcon={<ArrowIcon /> }>
                 Send your message
               </Button>
-              <small className="form-note">Your message opens in your email app so you can send it directly.</small>
+              <small className="form-note">This opens a draft in your email app. Nothing is sent or stored on this site.</small>
             </form>
           </div>
         </section>
