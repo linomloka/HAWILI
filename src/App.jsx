@@ -4,6 +4,7 @@ import LightModeIcon from '@mui/icons-material/LightMode'
 import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded'
 import { Button, CssBaseline, IconButton, Menu as MuiMenu, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material'
 import InsightShowcase from './InsightShowcase.jsx'
+import MagneticWrapper from './MagneticWrapper.jsx'
 import ScrollScalingHero from './ScrollScalingHero.jsx'
 import './App.css'
 
@@ -566,9 +567,31 @@ function App() {
                 make better work possible.
               </p>
               <div className="hero-actions">
-                <a className="button button--primary" href="#contact">
-                  Start a conversation <ArrowIcon />
-                </a>
+                <MagneticWrapper>
+                  <Button
+                    component="a"
+                    href="#contact"
+                    variant="contained"
+                    disableElevation
+                    className="button button--primary"
+                    endIcon={<ArrowIcon />}
+                    sx={{
+                      minHeight: 49,
+                      padding: '0 19px',
+                      borderRadius: '3px',
+                      backgroundColor: 'var(--cyan)',
+                      color: '#071a3d',
+                      fontFamily: 'inherit',
+                      fontSize: 12,
+                      fontWeight: 700,
+                      textTransform: 'none',
+                      boxShadow: 'none',
+                      '&:hover': { backgroundColor: '#67ebf1', boxShadow: 'none' },
+                    }}
+                  >
+                    Start a conversation
+                  </Button>
+                </MagneticWrapper>
                 <a className="text-link text-link--light" href="#what-we-do">
                   Explore what we do <span className="text-link__line" />
                 </a>
