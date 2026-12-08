@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
 import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded'
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined'
 import { Button, CssBaseline, IconButton, Menu as MuiMenu, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material'
 import InsightShowcase from './InsightShowcase.jsx'
 import MagneticWrapper from './MagneticWrapper.jsx'
@@ -477,15 +479,16 @@ function App() {
   const sendMessage = (event) => {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
-    const subject = `Website enquiry: ${formData.get('topic')} - ${formData.get('name')}`
+    const fullName = `${formData.get('firstName')} ${formData.get('lastName')}`.trim()
+    const subject = `Website enquiry from ${fullName}`
     const body = [
-      `Name: ${formData.get('name')}`,
+      `Name: ${fullName}`,
       `Email: ${formData.get('email')}`,
-      `Area of interest: ${formData.get('topic')}`,
+      `Phone: ${formData.get('phone') || 'Not provided'}`,
       '',
       formData.get('message'),
     ].join('\n')
-    window.location.href = `mailto:linoxmlokadc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:linoxmloka@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   return (
@@ -818,75 +821,55 @@ function App() {
         </section>
 
         <section className="contact-section" id="contact">
-          <div className="contact-pattern" aria-hidden="true" />
+          <div className="contact-glows" aria-hidden="true">
+            <span className="contact-glow contact-glow--one" />
+            <span className="contact-glow contact-glow--two" />
+            <span className="contact-glow contact-glow--three" />
+            <span className="contact-glow contact-glow--four" />
+          </div>
           <div className="page-shell contact-layout">
-            <div className="contact-copy">
-              <div className="eyebrow eyebrow--light"><span className="eyebrow-line" /> YOUR NEXT MOVE</div>
-              <h2>Let&apos;s make<br /><span>something better.</span></h2>
-              <p>Tell us what you&apos;re trying to improve. We&apos;ll bring a fresh perspective and help you find a clear next step.</p>
-              <div className="contact-email-label">Prefer email?</div>
-              <a className="contact-email" href="mailto:linoxmlokadc@gmail.com">
-                linoxmlokadc@gmail.com <ArrowIcon diagonal />
-              </a>
+            <div className="contact-heading">
+              <div className="eyebrow eyebrow--light"><span className="eyebrow-line" /> GET IN TOUCH</div>
+              <h2>Contact Us</h2>
+              <p>Any question or remarks? Just write us a message!</p>
             </div>
-            
-            <form className="contact-form" aria-label="Contact HAWILI" onSubmit={sendMessage}>
-              <div className="contact-form-heading">
-                <h3>Start with a few details</h3>
-                <p>A short note is enough to get the conversation started.</p>
-              </div>
-              <div className="form-row">
+            <div className="contact-panel">
+              <aside className="contact-information">
+                <h3>Contact Information</h3>
+                <a className="contact-detail" href="mailto:linoxmloka@gmail.com">
+                  <EmailOutlinedIcon aria-hidden="true" />
+                  <span>linoxmloka@gmail.com</span>
+                </a>
+                <div className="contact-detail">
+                  <LocationOnOutlinedIcon aria-hidden="true" />
+                  <span>Ilala, Dar es Salaam</span>
+                </div>
+              </aside>
+
+              <form className="contact-form" aria-label="Contact HAWILI" onSubmit={sendMessage}>
+                <div className="form-row">
+                  <TextField name="firstName" label="First Name" autoComplete="given-name" required fullWidth variant="outlined" />
+                  <TextField name="lastName" label="Last Name" autoComplete="family-name" required fullWidth variant="outlined" />
+                </div>
+                <div className="form-row">
+                  <TextField name="email" label="Email" type="email" autoComplete="email" required fullWidth variant="outlined" />
+                  <TextField name="phone" label="Phone Number" type="tel" autoComplete="tel" fullWidth variant="outlined" />
+                </div>
                 <TextField
-                  name="name"
-                  label="Your name"
-                  type="text"
-                  placeholder="Jane Smith"
-                  autoComplete="name"
+                  name="message"
+                  label="Message"
+                  placeholder="Write your message..."
                   required
                   fullWidth
+                  multiline
+                  minRows={3}
                   variant="outlined"
                 />
-                <TextField
-                  name="email"
-                  label="Email address"
-                  type="email"
-                  placeholder="jane@company.com"
-                  autoComplete="email"
-                  required
-                  fullWidth
-                  variant="outlined"
-                />
-              </div>
-              <TextField
-                name="topic"
-                label="What do you need help with?"
-                select
-                required
-                fullWidth
-                variant="outlined"
-                defaultValue=""
-              >
-                <MenuItem value="" disabled>Choose an area</MenuItem>
-                <MenuItem value="Custom software">Custom software</MenuItem>
-                <MenuItem value="Business systems">Business systems</MenuItem>
-                <MenuItem value="SaaS or digital products">SaaS or digital products</MenuItem>
-                <MenuItem value="Something else">Something else</MenuItem>
-              </TextField>
-              <TextField
-                name="message"
-                label="How can we help?"
-                placeholder="What are you trying to improve?"
-                required
-                fullWidth
-                multiline
-                minRows={4}
-                variant="outlined"
-              />
-              <Button className="mui-contact-submit form-submit" type="submit" variant="contained" endIcon={<ArrowIcon /> }>
-                Send your message
-              </Button>
-              <small className="form-note">This opens a draft in your email app. Nothing is sent or stored on this site.</small>
-            </form>
+                <Button className="mui-contact-submit form-submit" type="submit" variant="contained" endIcon={<ArrowIcon />}>
+                  Send Message
+                </Button>
+              </form>
+            </div>
           </div>
         </section>
       </main>
@@ -899,7 +882,7 @@ function App() {
                 <BrandLogo />
               </a>
               <p>We change how businesses operate.<br />Thoughtful technology, made useful.</p>
-              <a className="footer-email" href="mailto:linoxmlokadc@gmail.com">linoxmlokadc@gmail.com</a>
+              <a className="footer-email" href="mailto:linoxmloka@gmail.com">linoxmloka@gmail.com</a>
             </div>
             <div className="footer-column">
               <h3>Explore</h3>
