@@ -3,6 +3,7 @@ import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
 import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded'
 import { Button, CssBaseline, IconButton, Menu as MuiMenu, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material'
+import InsightShowcase from './InsightShowcase.jsx'
 import './App.css'
 
 const pageDefinitions = {
@@ -130,30 +131,6 @@ const solutionCards = [
     label: '03 / EVOLVE',
     title: 'Progress that keeps moving.',
     text: 'Modernise at a pace that makes sense, with a partner invested in the long-term outcome.',
-  },
-]
-
-const insights = [
-  {
-    category: 'PERSPECTIVES',
-    title: 'The case for simpler business systems',
-    date: 'May 14, 2025',
-    tone: 'insight-card--blue',
-    mark: '01',
-  },
-  {
-    category: 'CASE STUDIES',
-    title: 'Making everyday work feel effortless',
-    date: 'April 28, 2025',
-    tone: 'insight-card--mint',
-    mark: '02',
-  },
-  {
-    category: 'COMPANY NEWS',
-    title: 'A new chapter for HAWILI',
-    date: 'March 06, 2025',
-    tone: 'insight-card--sand',
-    mark: '03',
   },
 ]
 
@@ -791,19 +768,7 @@ function App() {
               </div>
               <a className="text-link" href="#insights">View all insights <ArrowIcon /></a>
             </div>
-            <div className="insights-grid">
-              {insights.map((item) => (
-                <article className="insight-card" key={item.mark}>
-                  <a href="#contact" className={`insight-card__art ${item.tone}`} aria-label={`Read: ${item.title}`}>
-                    <span className="insight-card__mark">{item.mark}</span>
-                    <span className="insight-card__shape" />
-                    <span className="insight-card__read">READ STORY <ArrowIcon diagonal /></span>
-                  </a>
-                  <div className="insight-card__meta"><span>{item.category}</span><time>{item.date}</time></div>
-                  <h3><a href="#contact">{item.title}</a></h3>
-                </article>
-              ))}
-            </div>
+            <InsightShowcase />
           </div>
         </section>
 
