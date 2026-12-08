@@ -4,6 +4,7 @@ import LightModeIcon from '@mui/icons-material/LightMode'
 import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded'
 import { Button, CssBaseline, IconButton, Menu as MuiMenu, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material'
 import InsightShowcase from './InsightShowcase.jsx'
+import ScrollScalingHero from './ScrollScalingHero.jsx'
 import './App.css'
 
 const pageDefinitions = {
@@ -489,6 +490,7 @@ function App() {
   return (
     <MuiTheme theme={theme}>
       <>
+      <ScrollScalingHero />
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#home" aria-label="HAWILI home" onClick={(event) => handleNavigate(event, '/#home')}>
@@ -550,7 +552,7 @@ function App() {
       </header>
 
       <main>
-        <section className="hero" id="home">
+        <section className="hero" id="home-content">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-inner page-shell">
             <div className="hero-copy">
