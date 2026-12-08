@@ -495,7 +495,7 @@ function App() {
     <MuiTheme theme={theme}>
       <>
       <ScrollScalingHero />
-      <header className="site-header">
+      <header className="site-header site-header--curtain">
         <div className="header-inner">
           <a className="brand" href="#home" aria-label="HAWILI home" onClick={(event) => handleNavigate(event, '/#home')}>
             <BrandLogo />
@@ -555,7 +555,7 @@ function App() {
         </div>
       </header>
 
-      <main>
+      <main className="main--curtain">
         <section className="hero" id="home-content">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-inner page-shell">

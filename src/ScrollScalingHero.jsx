@@ -1,42 +1,48 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Box, Typography } from '@mui/material'
 
-const FADE_DISTANCE = 340
-const SCALE_DISTANCE = 420
-const MIN_LOGO_SCALE = 0.16
-const HERO_SCROLL_RUNWAY = 360
+const MIN_LOGO_SCALE = 0.62
 
 export default function ScrollScalingHero() {
   const heroTrackRef = useRef(null)
-  const [scrollProgress, setScrollProgress] = useState(0)
+  const logoGroupRef = useRef(null)
 
   useEffect(() => {
     const heroTrack = heroTrackRef.current
-    if (!heroTrack) return undefined
+    const logoGroup = logoGroupRef.current
+    if (!heroTrack || !logoGroup) return undefined
 
     const heroStart = heroTrack.getBoundingClientRect().top + window.scrollY
-    let animationFrame = 0
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frameId = 0
 
-    const updateScrollProgress = () => {
-      cancelAnimationFrame(animationFrame)
-      animationFrame = requestAnimationFrame(() => {
-        // Measure scrolling relative to this hero so the effect starts when it enters the viewport.
-        setScrollProgress(Math.max(0, window.scrollY - heroStart))
-        animationFrame = 0
+    const updateOnScroll = () => {
+      if (frameId) return
+
+      frameId = requestAnimationFrame(() => {
+        // Tie the mark's scale and fade to the full pinned scroll distance.
+        const distance = Math.max(1, window.innerHeight)
+        const progress = reduceMotion.matches
+          ? 0
+          : Math.min(1, Math.max(0, (window.scrollY - heroStart) / distance))
+        const scale = 1 - progress * (1 - MIN_LOGO_SCALE)
+
+        logoGroup.style.transform = `translateY(${-progress * 5}vh) scale(${scale})`
+        logoGroup.style.opacity = String(1 - progress)
+        frameId = 0
       })
     }
 
-    window.addEventListener('scroll', updateScrollProgress, { passive: true })
-    updateScrollProgress()
+    window.addEventListener('scroll', updateOnScroll, { passive: true })
+    window.addEventListener('resize', updateOnScroll)
+    updateOnScroll()
 
     return () => {
-      window.removeEventListener('scroll', updateScrollProgress)
-      cancelAnimationFrame(animationFrame)
+      window.removeEventListener('scroll', updateOnScroll)
+      window.removeEventListener('resize', updateOnScroll)
+      cancelAnimationFrame(frameId)
     }
   }, [])
-
-  const scale = Math.max(MIN_LOGO_SCALE, 1 - scrollProgress / SCALE_DISTANCE)
-  const opacity = Math.max(0, 1 - scrollProgress / FADE_DISTANCE)
 
   return (
     <Box
@@ -46,24 +52,26 @@ export default function ScrollScalingHero() {
       aria-label="HAWILI introduction"
       sx={{
         position: 'relative',
-        height: `calc(100vh + ${HERO_SCROLL_RUNWAY}px)`,
-        bgcolor: '#08090b',
+        height: '200vh',
+        bgcolor: '#071a3d',
       }}
     >
       <Box
         sx={{
           position: 'sticky',
           top: 0,
+          zIndex: 1,
           display: 'grid',
           width: '100%',
           height: '100vh',
           placeItems: 'center',
           overflow: 'hidden',
-          background: 'radial-gradient(ellipse at 50% 43%, #11171d 0%, #08090b 58%, #050608 100%)',
+          background: 'radial-gradient(ellipse at 50% 43%, #0c2b50 0%, #071a3d 58%, #061631 100%)',
           color: '#fff',
         }}
       >
         <Box
+          ref={logoGroupRef}
           sx={{
             position: 'relative',
             zIndex: 1,
@@ -71,29 +79,61 @@ export default function ScrollScalingHero() {
             alignItems: 'center',
             flexDirection: 'column',
             px: 2,
-            opacity,
-            transform: `scale(${scale})`,
+            opacity: 1,
+            transform: 'translateY(0) scale(1)',
             transformOrigin: 'center center',
-            transition: 'transform 100ms ease-out, opacity 100ms ease-out',
             willChange: 'transform, opacity',
-            '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
           }}
         >
           <Box
-            component="img"
-            src="/hawili-hero-mark.png"
-            alt="HAWILI blue gradient H logo"
-            draggable="false"
+            component="svg"
+            viewBox="0 0 322 283"
+            role="img"
+            aria-label="HAWILI H mark"
             sx={{
               display: 'block',
-              width: { xs: 'min(76vw, 330px)', sm: 'min(62vw, 520px)', md: 'min(60vw, 640px)' },
+              width: {
+                xs: 'min(78vw, 330px, 66vh)',
+                sm: 'min(64vw, 520px, 66vh)',
+                md: 'min(58vw, 670px, 66vh)',
+              },
               height: 'auto',
-              aspectRatio: '1 / 1',
-              objectFit: 'contain',
-              filter: 'drop-shadow(0 24px 64px rgba(0, 184, 255, .18))',
-              userSelect: 'none',
+              overflow: 'visible',
+              filter: 'drop-shadow(0 0 16px rgba(0, 210, 255, .45)) drop-shadow(0 0 42px rgba(0, 116, 255, .28))',
             }}
-          />
+          >
+            <defs>
+              <linearGradient id="hawili-mark-left" x1=".1" y1=".05" x2=".8" y2="1">
+                <stop offset="0" stopColor="#08dce9" />
+                <stop offset=".42" stopColor="#0878ff" />
+                <stop offset=".72" stopColor="#1038dc" />
+                <stop offset="1" stopColor="#00e7dc" />
+              </linearGradient>
+              <linearGradient id="hawili-mark-right" x1=".2" y1="0" x2=".76" y2="1">
+                <stop offset="0" stopColor="#04f2dc" />
+                <stop offset=".44" stopColor="#0797ff" />
+                <stop offset=".8" stopColor="#123be8" />
+                <stop offset="1" stopColor="#067bff" />
+              </linearGradient>
+              <linearGradient id="hawili-mark-ribbon" x1="0" y1=".2" x2="1" y2=".8">
+                <stop offset="0" stopColor="#02eee0" />
+                <stop offset=".48" stopColor="#06b5fa" />
+                <stop offset="1" stopColor="#082fe0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M116 9c5-2 9 1 9 6v173c0 32-18 51-47 64l-42 17c-5 2-8-1-8-7V70c0-17 10-31 27-39 18-9 41-18 61-22Z"
+              fill="url(#hawili-mark-left)"
+            />
+            <path
+              d="M277 9c7-3 13 0 13 7v177c0 22-9 34-30 45l-59 29c-5 3-9 0-9-6V82c0-25 16-44 40-55 18-9 32-14 45-18Z"
+              fill="url(#hawili-mark-right)"
+            />
+            <path
+              d="M29 188c12-37 45-66 78-80 30-13 57-10 89 1 39 14 79 38 104 58 12 9 19 19 19 29 1 11-1 22-3 32-12-17-28-30-49-42-34-20-64-36-94-46-31-10-55-8-82 5-30 15-52 38-62 68Z"
+              fill="url(#hawili-mark-ribbon)"
+            />
+          </Box>
           <Typography
             component="h1"
             sx={{
@@ -119,31 +159,9 @@ export default function ScrollScalingHero() {
               textTransform: 'uppercase',
             }}
           >
-            We change how businesses operate
+              WE CHANGE HOW BUSINESSES OPERATES
           </Typography>
         </Box>
-
-        <Typography
-          component="a"
-          href="#what-we-do"
-          sx={{
-            position: 'absolute',
-            right: 0,
-            bottom: { xs: 24, md: 32 },
-            left: 0,
-            zIndex: 1,
-            color: 'rgba(217, 234, 250, .7)',
-            fontSize: 9,
-            fontWeight: 600,
-            letterSpacing: '.16em',
-            textAlign: 'center',
-            textDecoration: 'none',
-            textTransform: 'uppercase',
-            '&:hover': { color: '#fff' },
-          }}
-        >
-          Scroll to explore
-        </Typography>
       </Box>
     </Box>
   )

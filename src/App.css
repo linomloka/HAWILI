@@ -12,6 +12,9 @@
   border-bottom: 1px solid rgba(255, 255, 255, .1);
 }
 
+.site-header--curtain { margin-top: -100vh; }
+.main--curtain { position: relative; z-index: 2; }
+
 .header-inner {
   width: min(1320px, calc(100% - 64px));
   height: 82px;
