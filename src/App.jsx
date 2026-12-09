@@ -865,9 +865,11 @@ function App() {
                   minRows={3}
                   variant="outlined"
                 />
+
                 <Button className="mui-contact-submit form-submit" type="submit" variant="contained" endIcon={<ArrowIcon />}>
                   Send Message
                 </Button>
+                
               </form>
             </div>
           </div>
