@@ -9,7 +9,7 @@ import InsightShowcase from './InsightShowcase.jsx'
 import MagneticWrapper from './MagneticWrapper.jsx'
 import ScrollScalingHero from './ScrollScalingHero.jsx'
 import { ArrowIcon, BrandLogo, BrandMark } from './components/Brand.jsx'
-import { getPage } from './content/pages.js'
+import NotFound from './pages/NotFound.jsx'
 import { normaliseRoute, pageRoutes } from './routes.js'
 import './App.css'
 
@@ -173,9 +173,8 @@ function DetailPage({ route, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [theme, toggleTheme] = useTheme()
   const pageRoute = pageRoutes[normaliseRoute(route)]
-  const PageComponent = pageRoute?.component
-  const page = PageComponent ? null : getPage(route)
-  const pageTitle = pageRoute?.title || page?.title.replace(/[.,]$/, '') || 'Page not found'
+  const PageComponent = pageRoute?.component || NotFound
+  const pageTitle = pageRoute?.title || 'Page not found'
 
   useEffect(() => {
     const previousTitle = document.title
@@ -254,94 +253,7 @@ function DetailPage({ route, onNavigate }) {
         </div>
       </header>
 
-      {PageComponent ? <main><PageComponent /></main> : (
-      <main>
-        <section className="detail-hero">
-          <div className="detail-hero__grid" aria-hidden="true" />
-          <div className="page-shell detail-hero__inner">
-            <div>
-              <div className="eyebrow eyebrow--light"><span className="eyebrow-line" /> {page ? page.section : 'Not found'}</div>
-              <h1>{page ? page.title : 'This page does not exist.'}</h1>
-              <p>{page ? page.intro : 'The link may be out of date, or the page may have moved. Use the menu above or return to the home page.'}</p>
-            </div>
-            <a className="detail-hero__mark" href="/" aria-label="HAWILI home"><BrandMark /></a>
-          </div>
-        </section>
-
-        {page && (
-          <>
-            <section className="detail-position">
-              <div className="page-shell detail-position__inner">
-                <p>The position</p>
-                <div><p>{page.position}</p></div>
-              </div>
-            </section>
-
-            <section className="detail-coverage">
-              <div className="page-shell">
-                <div className="detail-section-heading">
-                  <h2>What this covers</h2>
-                  <p>{page.coverageNote}</p>
-                </div>
-                <div className="detail-coverage__grid">
-                  {page.coverage.map(([title, text], index) => (
-                    <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            <section className="detail-process">
-              <div className="page-shell detail-process__layout">
-                <div className="detail-process__intro">
-                  <h2>How the work runs</h2>
-                  {page.principles.map((principle) => <p key={principle}>{principle}</p>)}
-                </div>
-                <div className="detail-process__steps">
-                  {page.steps.map(([title, text], index) => (
-                    <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {page.faqs.length > 0 && (
-              <section className="detail-faq">
-                <div className="page-shell detail-faq__layout">
-                  <h2>Common questions</h2>
-                  <div className="detail-faq__list">
-                    {page.faqs.map(([question, answer]) => (
-                      <details key={question}>
-                        <summary>{question}</summary>
-                        <p>{answer}</p>
-                      </details>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            )}
-
-            <section className="detail-related">
-              <div className="page-shell">
-                <h2>Often engaged alongside</h2>
-                <div className={`detail-related__grid detail-related__grid--${page.related.length}`}>
-                  {page.related.map((link, index) => (
-                    <a key={link.href} href={link.href}><span>0{index + 1}</span><h3>{link.title}</h3><p>{link.text}</p><ArrowIcon diagonal /></a>
-                  ))}
-                </div>
-              </div>
-            </section>
-          </>
-        )}
-
-        <section className="detail-cta">
-          <div className="page-shell detail-cta__inner">
-            <div><h2>Discuss {page?.section === 'Solutions' ? 'this capability' : 'the work'} with us.</h2><p>Bring the specifics of your operation. We will tell you what is realistic, in what order, and what it depends on.</p></div>
-            <div className="detail-cta__actions"><a className="button button--primary" href="/#contact">Get started <ArrowIcon /></a><a className="text-link text-link--light" href="mailto:linoxmlokadc@gmail.com">Talk to us <ArrowIcon diagonal /></a></div>
-          </div>
-        </section>
-      </main>
-      )}
+      <main><PageComponent /></main>
 
       <footer className="site-footer"><div className="page-shell"><div className="footer-main">
         <div className="footer-brand"><a className="brand brand--footer" href="/"><BrandLogo /></a><p>HAWILI is a technology company. We change how businesses operate.</p><a className="footer-email" href="mailto:linoxmlokadc@gmail.com">linoxmlokadc@gmail.com</a></div>

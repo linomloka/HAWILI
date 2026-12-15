@@ -1,5 +1,6 @@
-// Pages with their own component. Any other route falls back to the shared
-// detail template driven by src/content/pages.js.
+// Every page on the site except the home page. Unknown routes render NotFound (see App.jsx).
+import WhatWeDo from './pages/company/WhatWeDo.jsx'
+import About from './pages/company/About.jsx'
 import SolutionsOverview from './pages/solutions/SolutionsOverview.jsx'
 import ProductsOverview from './pages/products/ProductsOverview.jsx'
 import ResourcesOverview from './pages/resources/ResourcesOverview.jsx'
@@ -14,6 +15,8 @@ import Documentation from './pages/resources/Documentation.jsx'
 import Guides from './pages/resources/Guides.jsx'
 
 export const pageRoutes = {
+  '/what-we-do': { title: 'What we do', component: WhatWeDo },
+  '/company/about': { title: 'About', component: About },
   '/solutions': { title: 'Solutions', component: SolutionsOverview },
   '/products': { title: 'Products', component: ProductsOverview },
   '/resources': { title: 'Resources', component: ResourcesOverview },
