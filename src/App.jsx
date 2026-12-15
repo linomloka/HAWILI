@@ -8,93 +8,10 @@ import { Button, CssBaseline, IconButton, Menu as MuiMenu, MenuItem, TextField, 
 import InsightShowcase from './InsightShowcase.jsx'
 import MagneticWrapper from './MagneticWrapper.jsx'
 import ScrollScalingHero from './ScrollScalingHero.jsx'
+import { ArrowIcon, BrandLogo, BrandMark } from './components/Brand.jsx'
+import { getPage } from './content/pages.js'
+import { normaliseRoute, pageRoutes } from './routes.js'
 import './App.css'
-
-const pageDefinitions = {
-  '/solutions/software-development': {
-    section: 'Solutions', title: 'Custom software, engineered like a product.',
-    intro: 'Dedicated engineering teams that design, build and maintain the systems your business cannot buy off the shelf.',
-    position: 'Some of the most important work inside a business has no packaged product behind it - pricing logic, logistics rules, approvals, and field operations. We build the platforms that carry them: stable architecture, owned source code, documented interfaces, and software you can extend rather than inspect as a dependency.',
-  },
-  '/solutions/business-systems': {
-    section: 'Solutions', title: 'One system for how the business actually works.',
-    intro: 'Finance, inventory, procurement, sales and reporting implemented as one coherent operational system.',
-    position: 'Disconnected tools create disconnected decisions. We connect the records, workflows and responsibilities that run a business, replacing fragmented processes with a system that reflects the operation and gives teams a reliable source of truth.',
-  },
-  '/solutions/saas': {
-    section: 'Solutions', title: 'Software products built to run, scale and earn trust.',
-    intro: 'We design, build and operate multi-tenant products with billing, tenancy, reliability and support designed in from the start.',
-    position: 'A SaaS product is more than its interface. It needs resilient architecture, secure access, clear commercial models and an operational path from the first customer to the next hundred. We bring product and platform engineering together.',
-  },
-  '/what-we-do': {
-    section: 'What we do', title: 'Five capabilities. One operating foundation.',
-    intro: 'We work across the full stack of a modern business: application software, systems of record and connected operations.',
-    position: 'Our work begins with how the organisation operates today. We then assemble the right capability around that reality, keeping architecture, delivery and long-term stewardship connected from first conversation onward.',
-  },
-  '/solutions': {
-    section: 'Solutions', title: 'Solutions built for real business change.',
-    intro: 'From custom software to connected business systems, we bring the right capabilities together to solve the challenge in front of you.',
-    position: 'Every organisation has a different starting point. Our solutions combine engineering, systems thinking and delivery discipline to modernise operations, launch products and create technology that fits how your business actually works.',
-  },
-  '/products': {
-    section: 'Products', title: 'Useful technology made to fit the operation.',
-    intro: 'A growing suite of platforms for finance, operations and everyday business workflows.',
-    position: 'HAWILI products provide considered starting points rather than rigid templates. They share a deliberate engineering foundation and can be configured or extended as the organisation changes.',
-  },
-  '/products/hawili-business': {
-    section: 'Products', title: 'HAWILI Business, built around how you operate.',
-    intro: 'A practical business platform that brings finance, operations, sales and teams into one clear workspace.',
-    position: 'HAWILI Business gives organisations a dependable foundation for everyday work. It connects core processes, reduces manual handoffs, and gives leaders visibility across the operation while staying flexible enough to adapt as the business grows.',
-  },
-  '/products/hawili-saas': {
-    section: 'Products', title: 'HAWILI SaaS, a reliable product platform.',
-    intro: 'A considered foundation for launching, operating and growing multi-tenant software products.',
-    position: 'HAWILI SaaS helps product teams bring subscriptions, customer workspaces, permissions and operational tooling together in a dependable product platform designed for sustainable growth.',
-  },
-  '/resources': {
-    section: 'Resources', title: 'Resources for teams building what\'s next.',
-    intro: 'Insights, case studies, documentation and practical guides to help you plan and deliver better technology.',
-    position: 'We share what we learn from building real systems. Explore perspectives, proven delivery stories and practical guidance designed to help leaders and teams make confident technology decisions.',
-  },
-  '/resources/insights': {
-    section: 'Resources', title: 'Ideas for what is possible next.',
-    intro: 'Perspectives on business systems, software architecture, automation and the practical side of transformation.',
-    position: 'Good decisions need clear context. These are working ideas from the HAWILI team, grounded in delivery experience and written for leaders responsible for making technology useful.',
-  },
-  '/resources/case-studies': {
-    section: 'Resources', title: 'Proof from real operating environments.',
-    intro: 'Stories from teams that reshaped how they work with clearer systems, stronger software and practical delivery.',
-    position: 'Case studies should show more than outcomes. We document the operating challenge, the decisions behind the solution, and the measurable change that followed so leaders can assess what is possible in their own context.',
-  },
-  '/resources/documentation': {
-    section: 'Resources', title: 'Clear guidance for building with confidence.',
-    intro: 'Technical references, implementation notes and platform guidance for teams working with HAWILI systems.',
-    position: 'Good documentation reduces friction long after launch. We make architecture, interfaces and workflows understandable so your teams can operate, extend and maintain systems with confidence.',
-  },
-  '/resources/guides': {
-    section: 'Resources', title: 'Practical guides for modern operations.',
-    intro: 'Step-by-step playbooks for planning, building and improving business technology.',
-    position: 'Guides turn complex initiatives into manageable decisions. We share practical frameworks for discovery, system design and software delivery grounded in real experience.',
-  },
-  '/company/about': {
-    section: 'Company', title: 'Better business starts with better thinking.',
-    intro: 'We are a team of builders, problem-solvers and curious minds working across Africa and around the world.',
-    position: 'HAWILI exists to close the gap between how a business needs to operate and how its software allows it to operate. We listen first, work closely with users and stay accountable beyond launch.',
-  },
-}
-
-const detailCoverage = [
-  ['Discovery and scoping', 'Operating-model analysis, agreed scope, and a delivery plan you can hold us to.'],
-  ['Platform engineering', 'Web and mobile applications, service APIs and internal tools on a stable foundation.'],
-  ['Systems integration', 'Connecting finance, commerce, logistics and identity systems through documented interfaces.'],
-  ['Long-term stewardship', 'Maintenance, performance work and incremental modernisation after launch.'],
-]
-
-const detailSteps = [
-  ['Understand the operation', 'We map how the business runs today: decisions, handoffs and the data behind them.'],
-  ['Architect before building', 'We agree system boundaries, the data model and the interfaces in writing.'],
-  ['Deliver in increments', 'Working software in review on a fixed cadence, with progress you can measure.'],
-]
 
 const serviceCards = [
   {
@@ -137,31 +54,6 @@ const solutionCards = [
     text: 'Modernise at a pace that makes sense, with a partner invested in the long-term outcome.',
   },
 ]
-
-function ArrowIcon({ diagonal = false }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className="arrow-icon"
-      viewBox="0 0 20 20"
-      fill="none"
-    >
-      {diagonal ? (
-        <path d="M5 15 15 5M6 5h9v9" />
-      ) : (
-        <path d="M3.5 10h12m-5-5 5 5-5 5" />
-      )}
-    </svg>
-  )
-}
-
-function BrandMark() {
-  return <img className="brand-mark" src="/hawili-mark.svg" alt="" aria-hidden="true" />
-}
-
-function BrandLogo() {
-  return <img className="brand-logo" src="/hawili-logo.svg" alt="HAWILI" />
-}
 
 function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -280,7 +172,16 @@ function DetailPage({ route, onNavigate }) {
   const [activeMenu, setActiveMenu] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [theme, toggleTheme] = useTheme()
-  const page = pageDefinitions[route] || pageDefinitions['/what-we-do']
+  const pageRoute = pageRoutes[normaliseRoute(route)]
+  const PageComponent = pageRoute?.component
+  const page = PageComponent ? null : getPage(route)
+  const pageTitle = pageRoute?.title || page?.title.replace(/[.,]$/, '') || 'Page not found'
+
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = `${pageTitle} | HAWILI`
+    return () => { document.title = previousTitle }
+  }, [pageTitle])
   const closeMenus = () => {
     setActiveMenu('')
     setMobileMenuOpen(false)
@@ -353,74 +254,94 @@ function DetailPage({ route, onNavigate }) {
         </div>
       </header>
 
+      {PageComponent ? <main><PageComponent /></main> : (
       <main>
         <section className="detail-hero">
           <div className="detail-hero__grid" aria-hidden="true" />
           <div className="page-shell detail-hero__inner">
             <div>
-              <div className="eyebrow eyebrow--light"><span className="eyebrow-line" /> {page.section}</div>
-              <h1>{page.title}</h1>
-              <p>{page.intro}</p>
+              <div className="eyebrow eyebrow--light"><span className="eyebrow-line" /> {page ? page.section : 'Not found'}</div>
+              <h1>{page ? page.title : 'This page does not exist.'}</h1>
+              <p>{page ? page.intro : 'The link may be out of date, or the page may have moved. Use the menu above or return to the home page.'}</p>
             </div>
             <a className="detail-hero__mark" href="/" aria-label="HAWILI home"><BrandMark /></a>
           </div>
         </section>
 
-        <section className="detail-position">
-          <div className="page-shell detail-position__inner">
-            <p>The position</p>
-            <div><p>{page.position}</p></div>
-          </div>
-        </section>
+        {page && (
+          <>
+            <section className="detail-position">
+              <div className="page-shell detail-position__inner">
+                <p>The position</p>
+                <div><p>{page.position}</p></div>
+              </div>
+            </section>
 
-        <section className="detail-coverage">
-          <div className="page-shell">
-            <div className="detail-section-heading">
-              <h2>What this covers</h2>
-              <p>The specific work we take responsibility for.</p>
-            </div>
-            <div className="detail-coverage__grid">
-              {detailCoverage.map(([title, text], index) => (
-                <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
-              ))}
-            </div>
-          </div>
-        </section>
+            <section className="detail-coverage">
+              <div className="page-shell">
+                <div className="detail-section-heading">
+                  <h2>What this covers</h2>
+                  <p>{page.coverageNote}</p>
+                </div>
+                <div className="detail-coverage__grid">
+                  {page.coverage.map(([title, text], index) => (
+                    <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
+                  ))}
+                </div>
+              </div>
+            </section>
 
-        <section className="detail-process">
-          <div className="page-shell detail-process__layout">
-            <div className="detail-process__intro">
-              <h2>How the work runs</h2>
-              <p>One source of truth for your operating data.</p>
-              <p>Interfaces your own team can extend with confidence.</p>
-              <p>Delivery you can plan around, quarter by quarter.</p>
-            </div>
-            <div className="detail-process__steps">
-              {detailSteps.map(([title, text], index) => (
-                <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>
-              ))}
-            </div>
-          </div>
-        </section>
+            <section className="detail-process">
+              <div className="page-shell detail-process__layout">
+                <div className="detail-process__intro">
+                  <h2>How the work runs</h2>
+                  {page.principles.map((principle) => <p key={principle}>{principle}</p>)}
+                </div>
+                <div className="detail-process__steps">
+                  {page.steps.map(([title, text], index) => (
+                    <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>
+                  ))}
+                </div>
+              </div>
+            </section>
 
-        <section className="detail-related">
-          <div className="page-shell">
-            <h2>Often engaged alongside</h2>
-            <div className="detail-related__grid">
-              <a href="/solutions/business-systems"><span>01</span><h3>Business systems</h3><p>Finance, inventory, procurement, sales and reporting implemented as one coherent system.</p><ArrowIcon diagonal /></a>
-              <a href="/solutions/saas"><span>02</span><h3>SaaS</h3><p>Multi-tenant products with billing, tenancy, reliability and support treated as first-class concerns.</p><ArrowIcon diagonal /></a>
-              <a href="/solutions/software-development"><span>03</span><h3>Software development</h3><p>Purpose-built platforms that turn complex workflows into clear, dependable experiences.</p><ArrowIcon diagonal /></a>
-            </div>
-          </div>
-        </section>
+            {page.faqs.length > 0 && (
+              <section className="detail-faq">
+                <div className="page-shell detail-faq__layout">
+                  <h2>Common questions</h2>
+                  <div className="detail-faq__list">
+                    {page.faqs.map(([question, answer]) => (
+                      <details key={question}>
+                        <summary>{question}</summary>
+                        <p>{answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            <section className="detail-related">
+              <div className="page-shell">
+                <h2>Often engaged alongside</h2>
+                <div className={`detail-related__grid detail-related__grid--${page.related.length}`}>
+                  {page.related.map((link, index) => (
+                    <a key={link.href} href={link.href}><span>0{index + 1}</span><h3>{link.title}</h3><p>{link.text}</p><ArrowIcon diagonal /></a>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </>
+        )}
 
         <section className="detail-cta">
           <div className="page-shell detail-cta__inner">
-            <div><h2>Discuss {page.section === 'Solutions' ? 'this capability' : 'the work'} with us.</h2><p>Bring the specifics of your operation. We will tell you what is realistic, in what order, and what it depends on.</p></div>
+            <div><h2>Discuss {page?.section === 'Solutions' ? 'this capability' : 'the work'} with us.</h2><p>Bring the specifics of your operation. We will tell you what is realistic, in what order, and what it depends on.</p></div>
             <div className="detail-cta__actions"><a className="button button--primary" href="/#contact">Get started <ArrowIcon /></a><a className="text-link text-link--light" href="mailto:linoxmlokadc@gmail.com">Talk to us <ArrowIcon diagonal /></a></div>
           </div>
         </section>
       </main>
+      )}
 
       <footer className="site-footer"><div className="page-shell"><div className="footer-main">
         <div className="footer-brand"><a className="brand brand--footer" href="/"><BrandLogo /></a><p>HAWILI is a technology company. We change how businesses operate.</p><a className="footer-email" href="mailto:linoxmlokadc@gmail.com">linoxmlokadc@gmail.com</a></div>
@@ -462,6 +383,27 @@ function App() {
     }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  // Route same-site links through the app instead of a full page load.
+  // Links that already handle navigation call preventDefault and are skipped.
+  useEffect(() => {
+    const handleLinkClick = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = event.target.closest?.('a[href]')
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return
+      const destination = new URL(link.href, window.location.href)
+      if (destination.origin !== window.location.origin) return
+      if (destination.pathname === window.location.pathname && destination.hash) return
+      event.preventDefault()
+      window.history.pushState({}, '', `${destination.pathname}${destination.search}${destination.hash}`)
+      setRoute(destination.pathname)
+      setHash(destination.hash)
+      setActiveMenu('')
+      setMobileMenuOpen(false)
+    }
+    document.addEventListener('click', handleLinkClick)
+    return () => document.removeEventListener('click', handleLinkClick)
   }, [])
 
   useEffect(() => {
