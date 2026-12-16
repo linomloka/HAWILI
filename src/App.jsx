@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
-import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded'
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined'
-import { Button, CssBaseline, IconButton, Menu as MuiMenu, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material'
+import { Button, CssBaseline, IconButton, TextField, ThemeProvider, createTheme } from '@mui/material'
 import InsightShowcase from './InsightShowcase.jsx'
 import MagneticWrapper from './MagneticWrapper.jsx'
 import ScrollScalingHero from './ScrollScalingHero.jsx'
 import { ArrowIcon, BrandLogo, BrandMark } from './components/Brand.jsx'
+import MobileNav from './components/MobileNav.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { normaliseRoute, pageRoutes } from './routes.js'
 import './App.css'
@@ -91,47 +91,6 @@ function MuiTheme({ theme, children }) {
   )
 }
 
-function MobileNavMenu({ onNavigate }) {
-  const [anchorElement, setAnchorElement] = useState(null)
-  const open = Boolean(anchorElement)
-
-  const closeMenu = () => setAnchorElement(null)
-  const chooseOption = (event, path) => {
-    closeMenu()
-    onNavigate(event, path)
-  }
-
-  return (
-    <>
-      <Button
-        className="mobile-nav-trigger"
-        variant="outlined"
-        onClick={(event) => setAnchorElement(event.currentTarget)}
-        endIcon={<ArrowDropDownRoundedIcon />}
-        aria-controls={open ? 'mobile-navigation-menu' : undefined}
-        aria-haspopup="menu"
-        aria-expanded={open ? 'true' : undefined}
-      >
-        Menu
-      </Button>
-      <MuiMenu
-        id="mobile-navigation-menu"
-        anchorEl={anchorElement}
-        open={open}
-        onClose={closeMenu}
-        slotProps={{ paper: { className: 'mobile-navigation-menu' } }}
-      >
-        <MenuItem component="a" href="/what-we-do" onClick={(event) => chooseOption(event, '/what-we-do')}>What we do</MenuItem>
-        <MenuItem component="a" href="/solutions" onClick={(event) => chooseOption(event, '/solutions')}>Solutions</MenuItem>
-        <MenuItem component="a" href="/products" onClick={(event) => chooseOption(event, '/products')}>Products</MenuItem>
-        <MenuItem component="a" href="/resources" onClick={(event) => chooseOption(event, '/resources')}>Resources</MenuItem>
-        <MenuItem component="a" href="/company/about" onClick={(event) => chooseOption(event, '/company/about')}>About</MenuItem>
-        <MenuItem component="a" href="/#contact" onClick={(event) => chooseOption(event, '/#contact')}>Let&apos;s talk</MenuItem>
-      </MuiMenu>
-    </>
-  )
-}
-
 function ThemeToggle({ theme, onToggle }) {
   return (
     <IconButton
@@ -199,8 +158,7 @@ function DetailPage({ route, onNavigate }) {
             <BrandLogo />
           </a>
           <div className="mobile-header-actions">
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <MobileNavMenu onNavigate={handleNavigation} />
+            <MobileNav onNavigate={handleNavigation} theme={theme} onToggleTheme={toggleTheme} />
           </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
             <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigation(event, '/what-we-do')}>What we do</a>
@@ -355,8 +313,7 @@ function App() {
             <BrandLogo />
           </a>
           <div className="mobile-header-actions">
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <MobileNavMenu onNavigate={handleNavigate} />
+            <MobileNav onNavigate={handleNavigate} theme={theme} onToggleTheme={toggleTheme} />
           </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
             <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigate(event, '/what-we-do')}>What we do</a>
