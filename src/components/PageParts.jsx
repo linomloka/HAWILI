@@ -1,6 +1,6 @@
 // Building blocks shared by the individual pages in src/pages.
 // Each page decides which of these it uses and in what order.
-import { CONTACT_EMAIL } from '../content/links.js'
+import { mailtoHref } from '../lib/site.js'
 import { ArrowIcon, BrandMark } from './Brand.jsx'
 
 export function PageHero({ section, title, intro }) {
@@ -133,7 +133,7 @@ export function CtaSection({
         <div><h2>{title}</h2><p>{text}</p></div>
         <div className="detail-cta__actions">
           <a className="button button--primary" href={href}>{label} <ArrowIcon /></a>
-          <a className="text-link text-link--light" href={`mailto:${CONTACT_EMAIL}`}>Talk to us <ArrowIcon diagonal /></a>
+          <a className="text-link text-link--light" href={mailtoHref()}>Talk to us <ArrowIcon diagonal /></a>
         </div>
       </div>
     </section>
@@ -171,24 +171,5 @@ export function Chooser({ rows }) {
         </a>
       ))}
     </div>
-  )
-}
-
-// Resource pages that do not have published entries yet.
-export function ComingSoon({ title, text, upcoming }) {
-  return (
-    <section className="pg-section">
-      <div className="page-shell pg-coming-soon">
-        <div>
-          <span className="pg-badge">In preparation</span>
-          <h2>{title}</h2>
-          <p>{text}</p>
-        </div>
-        <div className="pg-coming-soon__list">
-          <p>Coming up</p>
-          <ul>{upcoming.map((topic) => <li key={topic}>{topic}</li>)}</ul>
-        </div>
-      </div>
-    </section>
   )
 }

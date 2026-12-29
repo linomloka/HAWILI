@@ -3,10 +3,12 @@ import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined'
+import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined'
+import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import { Button, CssBaseline, IconButton, TextField, ThemeProvider, createTheme } from '@mui/material'
-import InsightShowcase from './InsightShowcase.jsx'
 import MagneticWrapper from './MagneticWrapper.jsx'
-import ScrollScalingHero from './ScrollScalingHero.jsx'
+import IntroSplash from './IntroSplash.jsx'
+import { mailtoHref, phoneHref, site, whatsappHref } from './lib/site.js'
 import { ArrowIcon, BrandLogo, BrandMark } from './components/Brand.jsx'
 import MobileNav from './components/MobileNav.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -186,24 +188,6 @@ function DetailPage({ route, onNavigate }) {
                 <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={(event) => handleNavigation(event, '/resources')}>
-              <a className="resource-menu-item" href="/resources/insights" onClick={(event) => handleNavigation(event, '/resources/insights')}>
-                <span className="resource-menu-item__icon">✦</span>
-                <span className="resource-menu-item__content"><strong>Insights</strong><small>Ideas, trends and perspectives</small></span>
-              </a>
-              <a className="resource-menu-item" href="/resources/case-studies" onClick={(event) => handleNavigation(event, '/resources/case-studies')}>
-                <span className="resource-menu-item__icon">◈</span>
-                <span className="resource-menu-item__content"><strong>Case Studies</strong><small>Real outcomes from real teams</small></span>
-              </a>
-              <a className="resource-menu-item" href="/resources/documentation" onClick={(event) => handleNavigation(event, '/resources/documentation')}>
-                <span className="resource-menu-item__icon">▤</span>
-                <span className="resource-menu-item__content"><strong>Documentation</strong><small>Technical guides and references</small></span>
-              </a>
-              <a className="resource-menu-item" href="/resources/guides" onClick={(event) => handleNavigation(event, '/resources/guides')}>
-                <span className="resource-menu-item__icon">↗</span>
-                <span className="resource-menu-item__content"><strong>Guides</strong><small>Practical playbooks for delivery</small></span>
-              </a>
-            </Dropdown>
             <a className="nav-link" href="/company/about" onClick={(event) => handleNavigation(event, '/company/about')}>About</a>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <a className="header-contact" href="/#contact" onClick={(event) => handleNavigation(event, '/#contact')}>Let&apos;s talk <ArrowIcon diagonal /></a>
@@ -214,10 +198,9 @@ function DetailPage({ route, onNavigate }) {
       <main><PageComponent /></main>
 
       <footer className="site-footer"><div className="page-shell"><div className="footer-main">
-        <div className="footer-brand"><a className="brand brand--footer" href="/"><BrandLogo /></a><p>HAWILI is a technology company. We change how businesses operate.</p><a className="footer-email" href="mailto:linoxmlokadc@gmail.com">linoxmlokadc@gmail.com</a></div>
+        <div className="footer-brand"><a className="brand brand--footer" href="/"><BrandLogo /></a><p>HAWILI is a technology company. We change how businesses operate.</p><a className="footer-email" href={mailtoHref()}>{site.email}</a></div>
         <div className="footer-column"><h3>Solutions</h3><a href="/solutions/software-development">Software development</a><a href="/solutions/business-systems">Business systems</a><a href="/solutions/saas">SaaS</a></div>
         <div className="footer-column"><h3>Company</h3><a href="/what-we-do">What we do</a><a href="/company/about">About</a></div>
-        <div className="footer-column"><h3>Resources</h3><a href="/resources/insights">Insights</a><a href="/resources/case-studies">Case Studies</a><a href="/resources/documentation">Documentation</a><a href="/resources/guides">Guides</a></div>
         <div className="footer-column"><h3>Products</h3><a href="/products/hawili-business">HAWILI Business</a><a href="/products/hawili-saas">HAWILI SaaS</a></div>
       </div><div className="footer-bottom"><span>© {new Date().getFullYear()} HAWILI. All rights reserved.</span><span>Designed for better business.</span><a href="#">Back to top <ArrowIcon diagonal /></a></div></div></footer>
       </>
@@ -300,14 +283,14 @@ function App() {
       '',
       formData.get('message'),
     ].join('\n')
-    window.location.href = `mailto:linoxmloka@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = mailtoHref(subject, body)
   }
 
   return (
     <MuiTheme theme={theme}>
       <>
-      <ScrollScalingHero />
-      <header className="site-header site-header--curtain">
+      <IntroSplash />
+      <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#home" aria-label="HAWILI home" onClick={(event) => handleNavigate(event, '/#home')}>
             <BrandLogo />
@@ -341,24 +324,6 @@ function App() {
                 <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Resources" open={activeMenu === 'resources'} href="/resources" onToggle={() => setActiveMenu(activeMenu === 'resources' ? '' : 'resources')} onNavigate={(event) => handleNavigate(event, '/resources')}>
-              <a className="resource-menu-item" href="/resources/insights" onClick={(event) => handleNavigate(event, '/resources/insights')}>
-                <span className="resource-menu-item__icon">✦</span>
-                <span className="resource-menu-item__content"><strong>Insights</strong><small>Ideas, trends and perspectives</small></span>
-              </a>
-              <a className="resource-menu-item" href="/resources/case-studies" onClick={(event) => handleNavigate(event, '/resources/case-studies')}>
-                <span className="resource-menu-item__icon">◈</span>
-                <span className="resource-menu-item__content"><strong>Case Studies</strong><small>Real outcomes from real teams</small></span>
-              </a>
-              <a className="resource-menu-item" href="/resources/documentation" onClick={(event) => handleNavigate(event, '/resources/documentation')}>
-                <span className="resource-menu-item__icon">▤</span>
-                <span className="resource-menu-item__content"><strong>Documentation</strong><small>Technical guides and references</small></span>
-              </a>
-              <a className="resource-menu-item" href="/resources/guides" onClick={(event) => handleNavigate(event, '/resources/guides')}>
-                <span className="resource-menu-item__icon">↗</span>
-                <span className="resource-menu-item__content"><strong>Guides</strong><small>Practical playbooks for delivery</small></span>
-              </a>
-            </Dropdown>
             <a className="nav-link" href="/company/about" onClick={(event) => handleNavigate(event, '/company/about')}>About</a>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <a className="header-contact" href="#contact" onClick={(event) => handleNavigate(event, '/#contact')}>Let&apos;s talk <ArrowIcon diagonal /></a>
@@ -366,8 +331,8 @@ function App() {
         </div>
       </header>
 
-      <main className="main--curtain">
-        <section className="hero" id="home-content">
+      <main>
+        <section className="hero" id="home">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-inner page-shell">
             <div className="hero-copy">
@@ -598,19 +563,6 @@ function App() {
           </div>
         </section>
 
-        <section className="section insights-section" id="insights">
-          <div className="page-shell">
-            <div className="section-heading section-heading--insights">
-              <div>
-                <div className="eyebrow"><span className="eyebrow-line" /> INSIGHTS</div>
-                <h2>Ideas for what&apos;s<br /><span>possible next.</span></h2>
-              </div>
-              <a className="text-link" href="#insights">View all insights <ArrowIcon /></a>
-            </div>
-            <InsightShowcase />
-          </div>
-        </section>
-
         <section className="section about-section" id="about">
           <div className="page-shell about-layout">
             <div className="about-stamp" aria-hidden="true">
@@ -647,13 +599,25 @@ function App() {
             <div className="contact-panel">
               <aside className="contact-information">
                 <h3>Contact Information</h3>
-                <a className="contact-detail" href="mailto:linoxmloka@gmail.com">
+                <a className="contact-detail" href={mailtoHref()}>
                   <EmailOutlinedIcon aria-hidden="true" />
-                  <span>linoxmloka@gmail.com</span>
+                  <span>{site.email}</span>
                 </a>
+                {site.phone && (
+                  <a className="contact-detail" href={phoneHref()}>
+                    <PhoneOutlinedIcon aria-hidden="true" />
+                    <span>{site.phone}</span>
+                  </a>
+                )}
+                {site.whatsapp && (
+                  <a className="contact-detail" href={whatsappHref('Hello HAWILI')} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon aria-hidden="true" />
+                    <span>WhatsApp us</span>
+                  </a>
+                )}
                 <div className="contact-detail">
                   <LocationOnOutlinedIcon aria-hidden="true" />
-                  <span>Ilala, Dar es Salaam</span>
+                  <span>{site.location}</span>
                 </div>
               </aside>
 
@@ -693,7 +657,7 @@ function App() {
                 <BrandLogo />
               </a>
               <p>We change how businesses operate.<br />Thoughtful technology, made useful.</p>
-              <a className="footer-email" href="mailto:linoxmloka@gmail.com">linoxmloka@gmail.com</a>
+              <a className="footer-email" href={mailtoHref()}>{site.email}</a>
             </div>
             <div className="footer-column">
               <h3>Explore</h3>
@@ -701,13 +665,6 @@ function App() {
               <a href="/solutions/software-development">Solutions</a>
               <a href="/products">Products</a>
               <a href="/company/about">About</a>
-            </div>
-            <div className="footer-column">
-              <h3>Resources</h3>
-              <a href="/resources/insights">Insights</a>
-              <a href="/resources/case-studies">Case Studies</a>
-              <a href="/resources/documentation">Documentation</a>
-              <a href="/resources/guides">Guides</a>
             </div>
             <div className="footer-column">
               <h3>Solutions</h3>

@@ -1,9 +1,8 @@
 // Cards used to link between pages in the same group.
 
-export const CONTACT_EMAIL = 'linoxmlokadc@gmail.com'
+import { mailtoHref } from '../lib/site.js'
 
-export const demoLink = (productName) =>
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${productName} demo request`)}`
+export const demoLink = (productName) => mailtoHref(`${productName} demo request`)
 
 export const solutionLinks = [
   {
@@ -36,30 +35,7 @@ export const productLinks = [
   },
 ]
 
-export const resourceLinks = [
-  {
-    href: '/resources/insights',
-    title: 'Insights',
-    text: 'Ideas, trends and perspectives from the HAWILI team.',
-  },
-  {
-    href: '/resources/case-studies',
-    title: 'Case Studies',
-    text: 'How teams changed the way they work, and what it took.',
-  },
-  {
-    href: '/resources/documentation',
-    title: 'Documentation',
-    text: 'Technical guides and references for HAWILI systems.',
-  },
-  {
-    href: '/resources/guides',
-    title: 'Guides',
-    text: 'Practical playbooks for planning and delivering technology.',
-  },
-]
-
 export const linkFor = (href) =>
-  [...solutionLinks, ...productLinks, ...resourceLinks].find((link) => link.href === href)
+  [...solutionLinks, ...productLinks].find((link) => link.href === href)
 
 export const othersIn = (links, current) => links.filter((link) => link.href !== current)

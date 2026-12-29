@@ -16,13 +16,13 @@
 * { box-sizing: border-box; }
 
 html {
-  min-width: 320px;
+  min-width: 0;
   scroll-behavior: smooth;
   scroll-padding-top: 82px;
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   font-family: var(--body);
   font-size: 14px;

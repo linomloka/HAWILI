@@ -2,14 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
-import { CONTACT_EMAIL, productLinks, resourceLinks, solutionLinks } from '../content/links.js'
+import { productLinks, solutionLinks } from '../content/links.js'
+import { mailtoHref, site } from '../lib/site.js'
 import { ArrowIcon, BrandLogo } from './Brand.jsx'
 
 const sections = [
   { title: 'What we do', href: '/what-we-do' },
   { title: 'Solutions', href: '/solutions', children: solutionLinks },
   { title: 'Products', href: '/products', children: productLinks },
-  { title: 'Resources', href: '/resources', children: resourceLinks },
   { title: 'About', href: '/company/about' },
 ]
 
@@ -168,7 +168,7 @@ export default function MobileNav({ onNavigate, theme, onToggleTheme }) {
             {theme === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
             {theme === 'dark' ? 'Light mode' : 'Dark mode'}
           </button>
-          <a className="mnav__email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <a className="mnav__email" href={mailtoHref()}>{site.email}</a>
         </div>
       </div>
     </div>
