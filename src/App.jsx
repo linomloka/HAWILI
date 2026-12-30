@@ -9,6 +9,7 @@ import { Button, CssBaseline, IconButton, TextField, ThemeProvider, createTheme 
 import MagneticWrapper from './MagneticWrapper.jsx'
 import IntroSplash from './IntroSplash.jsx'
 import { mailtoHref, phoneHref, site, whatsappHref } from './lib/site.js'
+import { applyLanguage } from './lib/i18n.js'
 import { ArrowIcon, BrandLogo, BrandMark } from './components/Brand.jsx'
 import MobileNav from './components/MobileNav.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -82,6 +83,7 @@ function useLanguage() {
   useEffect(() => {
     document.documentElement.lang = language
     window.localStorage.setItem('hawili-language', language)
+    applyLanguage(language)
   }, [language])
 
   return [language, () => setLanguage((currentLanguage) => currentLanguage === 'en' ? 'sw' : 'en')]
