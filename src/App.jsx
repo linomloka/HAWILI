@@ -73,6 +73,20 @@ function useTheme() {
   return [theme, () => setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')]
 }
 
+function useLanguage() {
+  const [language, setLanguage] = useState(() => {
+    const savedLanguage = window.localStorage.getItem('hawili-language')
+    return savedLanguage === 'sw' ? 'sw' : 'en'
+  })
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    window.localStorage.setItem('hawili-language', language)
+  }, [language])
+
+  return [language, () => setLanguage((currentLanguage) => currentLanguage === 'en' ? 'sw' : 'en')]
+}
+
 function MuiTheme({ theme, children }) {
   const muiTheme = createTheme({
     palette: {
@@ -107,6 +121,21 @@ function ThemeToggle({ theme, onToggle }) {
   )
 }
 
+function LanguageToggle({ language, onToggle }) {
+  const nextLanguage = language === 'en' ? 'Swahili' : 'English'
+  return (
+    <button
+      type="button"
+      className="language-toggle"
+      aria-label={`Switch to ${nextLanguage}`}
+      title={`Switch to ${nextLanguage}`}
+      onClick={onToggle}
+    >
+      {language === 'en' ? 'SW' : 'EN'}
+    </button>
+  )
+}
+
 function Dropdown({ label, href, open, onToggle, onNavigate, children, variant = 'resources' }) {
   return (
     <div className={`nav-dropdown${open ? ' is-open' : ''}`}>
@@ -133,9 +162,13 @@ function DetailPage({ route, onNavigate }) {
   const [activeMenu, setActiveMenu] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [theme, toggleTheme] = useTheme()
+  const [language, toggleLanguage] = useLanguage()
   const pageRoute = pageRoutes[normaliseRoute(route)]
   const PageComponent = pageRoute?.component || NotFound
   const pageTitle = pageRoute?.title || 'Page not found'
+  const navText = language === 'sw'
+    ? { what: 'Tunachofanya', solutions: 'Suluhu', products: 'Bidhaa', about: 'Kutuhusu', contact: 'Tuongee' }
+    : { what: 'What we do', solutions: 'Solutions', products: 'Products', about: 'About', contact: 'Let\'s talk' }
 
   useEffect(() => {
     const previousTitle = document.title
@@ -160,11 +193,12 @@ function DetailPage({ route, onNavigate }) {
             <BrandLogo />
           </a>
           <div className="mobile-header-actions">
-            <MobileNav onNavigate={handleNavigation} theme={theme} onToggleTheme={toggleTheme} />
+            <LanguageToggle language={language} onToggle={toggleLanguage} />
+            <MobileNav onNavigate={handleNavigation} theme={theme} onToggleTheme={toggleTheme} language={language} />
           </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-            <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigation(event, '/what-we-do')}>What we do</a>
-            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={(event) => handleNavigation(event, '/solutions')}>
+            <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigation(event, '/what-we-do')}>{navText.what}</a>
+            <Dropdown label={navText.solutions} open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={(event) => handleNavigation(event, '/solutions')}>
               <a className="resource-menu-item" href="/solutions/software-development" onClick={(event) => handleNavigation(event, '/solutions/software-development')}>
                 <span className="resource-menu-item__icon">◇</span>
                 <span className="resource-menu-item__content"><strong>Software development</strong><small>Custom platforms built for your workflows</small></span>
@@ -178,7 +212,7 @@ function DetailPage({ route, onNavigate }) {
                 <span className="resource-menu-item__content"><strong>SaaS</strong><small>Scalable products ready to grow</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={(event) => handleNavigation(event, '/products')}>
+            <Dropdown label={navText.products} open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={(event) => handleNavigation(event, '/products')}>
               <a className="resource-menu-item" href="/products/hawili-business" onClick={(event) => handleNavigation(event, '/products/hawili-business')}>
                 <span className="resource-menu-item__icon">H</span>
                 <span className="resource-menu-item__content"><strong>HAWILI Business</strong><small>Core tools for everyday operations</small></span>
@@ -188,9 +222,10 @@ function DetailPage({ route, onNavigate }) {
                 <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
               </a>
             </Dropdown>
-            <a className="nav-link" href="/company/about" onClick={(event) => handleNavigation(event, '/company/about')}>About</a>
+            <a className="nav-link" href="/company/about" onClick={(event) => handleNavigation(event, '/company/about')}>{navText.about}</a>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <a className="header-contact" href="/#contact" onClick={(event) => handleNavigation(event, '/#contact')}>Let&apos;s talk <ArrowIcon diagonal /></a>
+            <LanguageToggle language={language} onToggle={toggleLanguage} />
+            <a className="header-contact" href="/#contact" onClick={(event) => handleNavigation(event, '/#contact')}>{navText.contact} <ArrowIcon diagonal /></a>
           </nav>
         </div>
       </header>
@@ -212,6 +247,10 @@ function App() {
   const [activeMenu, setActiveMenu] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [theme, toggleTheme] = useTheme()
+  const [language, toggleLanguage] = useLanguage()
+  const navText = language === 'sw'
+    ? { what: 'Tunachofanya', solutions: 'Suluhu', products: 'Bidhaa', about: 'Kutuhusu', contact: 'Tuongee' }
+    : { what: 'What we do', solutions: 'Solutions', products: 'Products', about: 'About', contact: 'Let\'s talk' }
 
   const closeMenus = () => {
     setActiveMenu('')
@@ -296,11 +335,12 @@ function App() {
             <BrandLogo />
           </a>
           <div className="mobile-header-actions">
-            <MobileNav onNavigate={handleNavigate} theme={theme} onToggleTheme={toggleTheme} />
+            <LanguageToggle language={language} onToggle={toggleLanguage} />
+            <MobileNav onNavigate={handleNavigate} theme={theme} onToggleTheme={toggleTheme} language={language} />
           </div>
                     <nav className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-            <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigate(event, '/what-we-do')}>What we do</a>
-            <Dropdown label="Solutions" open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={(event) => handleNavigate(event, '/solutions')}>
+            <a className="nav-link" href="/what-we-do" onClick={(event) => handleNavigate(event, '/what-we-do')}>{navText.what}</a>
+            <Dropdown label={navText.solutions} open={activeMenu === 'solutions'} href="/solutions" onToggle={() => setActiveMenu(activeMenu === 'solutions' ? '' : 'solutions')} onNavigate={(event) => handleNavigate(event, '/solutions')}>
               <a className="resource-menu-item" href="/solutions/software-development" onClick={(event) => handleNavigate(event, '/solutions/software-development')}>
                 <span className="resource-menu-item__icon">◇</span>
                 <span className="resource-menu-item__content"><strong>Software development</strong><small>Custom platforms built for your workflows</small></span>
@@ -314,7 +354,7 @@ function App() {
                 <span className="resource-menu-item__content"><strong>SaaS</strong><small>Scalable products ready to grow</small></span>
               </a>
             </Dropdown>
-            <Dropdown label="Products" open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={(event) => handleNavigate(event, '/products')}>
+            <Dropdown label={navText.products} open={activeMenu === 'products'} href="/products" onToggle={() => setActiveMenu(activeMenu === 'products' ? '' : 'products')} onNavigate={(event) => handleNavigate(event, '/products')}>
               <a className="resource-menu-item" href="/products/hawili-business" onClick={(event) => handleNavigate(event, '/products/hawili-business')}>
                 <span className="resource-menu-item__icon">H</span>
                 <span className="resource-menu-item__content"><strong>HAWILI Business</strong><small>Core tools for everyday operations</small></span>
@@ -324,9 +364,10 @@ function App() {
                 <span className="resource-menu-item__content"><strong>HAWILI SaaS</strong><small>Platforms for growing digital products</small></span>
               </a>
             </Dropdown>
-            <a className="nav-link" href="/company/about" onClick={(event) => handleNavigate(event, '/company/about')}>About</a>
+            <a className="nav-link" href="/company/about" onClick={(event) => handleNavigate(event, '/company/about')}>{navText.about}</a>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <a className="header-contact" href="#contact" onClick={(event) => handleNavigate(event, '/#contact')}>Let&apos;s talk <ArrowIcon diagonal /></a>
+            <LanguageToggle language={language} onToggle={toggleLanguage} />
+            <a className="header-contact" href="#contact" onClick={(event) => handleNavigate(event, '/#contact')}>{navText.contact} <ArrowIcon diagonal /></a>
           </nav>
         </div>
       </header>
@@ -393,7 +434,6 @@ function App() {
               <div className="hero-core">
                 <BrandMark />
                 <strong>HAWILI</strong>
-                <span>CONNECTED BY A DESIGN</span>
               </div>
               <div className="floating-note floating-note--top">
                 <span className="note-icon note-icon--a">↗</span>

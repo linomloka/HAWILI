@@ -19,7 +19,7 @@ const CLOSE_ANIMATION_MS = 260
 const sectionFor = (path) => sections.find((section) => section.children && (path === section.href || path.startsWith(`${section.href}/`)))?.href || ''
 
 // Full-screen navigation for small screens. Shown below 700px (see .mnav-* in App.css).
-export default function MobileNav({ onNavigate, theme, onToggleTheme }) {
+export default function MobileNav({ onNavigate, theme, onToggleTheme, language = 'en' }) {
   const [open, setOpen] = useState(false)
   const [closing, setClosing] = useState(false)
   const [expanded, setExpanded] = useState('')
@@ -27,6 +27,16 @@ export default function MobileNav({ onNavigate, theme, onToggleTheme }) {
   const panelRef = useRef(null)
   const closeTimer = useRef(null)
   const currentPath = window.location.pathname
+  const translatedSections = sections.map((section) => {
+    if (language !== 'sw') return section
+    const swahiliTitles = {
+      '/what-we-do': 'Tunachofanya',
+      '/solutions': 'Suluhu',
+      '/products': 'Bidhaa',
+      '/company/about': 'Kutuhusu',
+    }
+    return { ...section, title: swahiliTitles[section.href] || section.title }
+  })
 
   const close = useCallback(() => {
     setClosing(true)
@@ -108,7 +118,7 @@ export default function MobileNav({ onNavigate, theme, onToggleTheme }) {
 
       <nav className="mnav__body" aria-label="Main navigation">
         <ul className="mnav__list">
-          {sections.map((section, index) => {
+          {translatedSections.map((section, index) => {
             const isExpanded = expanded === section.href
             const isCurrent = currentPath === section.href || currentPath.startsWith(`${section.href}/`)
             return (
@@ -161,7 +171,7 @@ export default function MobileNav({ onNavigate, theme, onToggleTheme }) {
 
       <div className="mnav__footer" style={{ '--i': sections.length }}>
         <a className="mnav__cta" href="/#contact" onClick={(event) => go(event, '/#contact')}>
-          Let&apos;s talk <ArrowIcon />
+          {language === 'sw' ? 'Tuongee' : 'Let\'s talk'} <ArrowIcon />
         </a>
         <div className="mnav__meta">
           <button type="button" className="mnav__theme" onClick={onToggleTheme}>
